@@ -1,0 +1,2152 @@
+{
+ "app": "Modulation Visualizer",
+ "published": "https://asammoud-rh.github.io/Communication_Networks/Visualizers/Modulation_Visualizer/modulation-visualizer.html",
+ "width": 960,
+ "widgets": [
+  {
+   "name": "carrier",
+   "title": "A carrier: amplitude A, frequency f, and phase φ (phi)",
+   "group": "Learn, Lesson 1: A carrier and its symbols",
+   "mode": "learn",
+   "lesson": 1,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "a",
+     "label": "Amplitude A",
+     "input": "#l1A",
+     "default": "1",
+     "options": [
+      {
+       "value": "0"
+      },
+      {
+       "value": "0.25"
+      },
+      {
+       "value": "0.5"
+      },
+      {
+       "value": "0.75"
+      },
+      {
+       "value": "1"
+      }
+     ]
+    },
+    {
+     "key": "f",
+     "label": "Frequency f, in cycles in the window",
+     "input": "#l1f",
+     "default": 2,
+     "min": 1,
+     "max": 8
+    },
+    {
+     "key": "phase",
+     "label": "Phase φ in degrees",
+     "input": "#l1p",
+     "default": "0",
+     "options": [
+      {
+       "value": "0"
+      },
+      {
+       "value": "45"
+      },
+      {
+       "value": "90"
+      },
+      {
+       "value": "135"
+      },
+      {
+       "value": "180"
+      },
+      {
+       "value": "225"
+      },
+      {
+       "value": "270"
+      },
+      {
+       "value": "315"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "symbols",
+   "title": "Symbols: one bit per symbol time",
+   "group": "Learn, Lesson 1: A carrier and its symbols",
+   "mode": "learn",
+   "lesson": 1,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "property",
+     "label": "Property the sender changes",
+     "click": "#l1knob [data-v=\"{v}\"]",
+     "check": "#l1knob [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "ask",
+     "options": [
+      {
+       "value": "ask",
+       "label": "Amplitude"
+      },
+      {
+       "value": "bfsk",
+       "label": "Frequency"
+      },
+      {
+       "value": "bpsk",
+       "label": "Phase"
+      }
+     ]
+    },
+    {
+     "key": "bits",
+     "label": "Bits (1 to 8 zeros and ones)",
+     "input": "#l1bits",
+     "default": "10110",
+     "pattern": "[01]{1,8}",
+     "example": "1100"
+    }
+   ],
+   "click": [
+    "#l1step [data-v=\"b\"]"
+   ]
+  },
+  {
+   "name": "bits-per-symbol",
+   "title": "Bits per symbol: k = log₂ M (M symbols to choose from)",
+   "group": "Learn, Lesson 1: A carrier and its symbols",
+   "mode": "learn",
+   "lesson": 1,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "symbols",
+     "label": "Symbols to choose from",
+     "click": "#l1many [data-v=\"{v}\"]",
+     "check": "#l1many [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "bpsk",
+     "options": [
+      {
+       "value": "bpsk",
+       "label": "2 phases"
+      },
+      {
+       "value": "qpsk",
+       "label": "4 phases"
+      },
+      {
+       "value": "psk8",
+       "label": "8 phases"
+      },
+      {
+       "value": "pam4",
+       "label": "4 levels"
+      }
+     ]
+    },
+    {
+     "key": "rate",
+     "label": "Bit rate in Mbps (megabits per second)",
+     "input": "#l1rate",
+     "default": 12,
+     "min": 0.001,
+     "max": 100000,
+     "integer": false
+    }
+   ],
+   "click": [
+    "#l1step [data-v=\"c\"]"
+   ]
+  },
+  {
+   "name": "analog",
+   "title": "Analog modulation: a smooth message carried by AM, FM, or PM (amplitude, frequency, or phase modulation)",
+   "group": "Learn, Lesson 2: Analog and digital modulation",
+   "mode": "learn",
+   "lesson": 2,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "method",
+     "label": "Method",
+     "click": "#l2k [data-v=\"{v}\"]",
+     "check": "#l2k [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "am",
+     "options": [
+      {
+       "value": "am",
+       "label": "AM (amplitude modulation)"
+      },
+      {
+       "value": "fm",
+       "label": "FM (frequency modulation)"
+      },
+      {
+       "value": "pm",
+       "label": "PM (phase modulation)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "analog-digital-noise",
+   "title": "The same noise on an analog message and on digital symbols",
+   "group": "Learn, Lesson 2: Analog and digital modulation",
+   "mode": "learn",
+   "lesson": 2,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#l2stats"
+   ],
+   "params": [
+    {
+     "key": "snr",
+     "label": "SNR (signal-to-noise ratio) in dB (decibels)",
+     "input": "#l2snr",
+     "default": 12,
+     "min": 0,
+     "max": 30
+    }
+   ],
+   "click": [
+    "#l2step [data-v=\"b\"]"
+   ]
+  },
+  {
+   "name": "family",
+   "title": "The family of modulation techniques",
+   "group": "Learn, Lesson 2: Analog and digital modulation",
+   "mode": "learn",
+   "lesson": 2,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [],
+   "click": [
+    "#l2step [data-v=\"c\"]"
+   ]
+  },
+  {
+   "name": "ask-fsk",
+   "title": "The signal and its tones",
+   "group": "Learn, Lesson 3: ASK (Amplitude Shift Keying) and FSK (Frequency Shift Keying)",
+   "mode": "learn",
+   "lesson": 3,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "scheme",
+     "label": "Scheme",
+     "click": "#l3m [data-v=\"{v}\"]",
+     "check": "#l3m [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "ask",
+     "options": [
+      {
+       "value": "ask",
+       "label": "ASK: amplitude"
+      },
+      {
+       "value": "bfsk",
+       "label": "FSK: frequency"
+      }
+     ]
+    },
+    {
+     "key": "bits",
+     "label": "Bits (1 to 8 zeros and ones)",
+     "input": "#l3bits",
+     "default": "1011001",
+     "pattern": "[01]{1,8}",
+     "example": "1100"
+    }
+   ]
+  },
+  {
+   "name": "mfsk",
+   "title": "More tones: the MFSK (Multiple Frequency Shift Keying) signal and its tones",
+   "group": "Learn, Lesson 4: MFSK (Multiple Frequency Shift Keying): more frequencies",
+   "mode": "learn",
+   "lesson": 4,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "tones",
+     "label": "Number of tones",
+     "click": "#l4m [data-v=\"{v}\"]",
+     "check": "#l4m [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "fsk4",
+     "options": [
+      {
+       "value": "bfsk",
+       "label": "2 tones"
+      },
+      {
+       "value": "fsk4",
+       "label": "4 tones"
+      },
+      {
+       "value": "fsk8",
+       "label": "8 tones"
+      }
+     ]
+    },
+    {
+     "key": "bits",
+     "label": "Bits (1 to 12 zeros and ones)",
+     "input": "#l4bits",
+     "default": "101100011110",
+     "pattern": "[01]{1,12}",
+     "example": "1100"
+    }
+   ]
+  },
+  {
+   "name": "mfsk-labels",
+   "title": "Bit labels on the tones: Gray code or counting order",
+   "group": "Learn, Lesson 4: MFSK (Multiple Frequency Shift Keying): more frequencies",
+   "mode": "learn",
+   "lesson": 4,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "order",
+     "label": "Label order",
+     "click": "#l4ord [data-v=\"{v}\"]",
+     "check": "#l4ord [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "gray",
+     "options": [
+      {
+       "value": "gray",
+       "label": "Gray code"
+      },
+      {
+       "value": "count",
+       "label": "Counting order"
+      }
+     ]
+    },
+    {
+     "key": "sent",
+     "label": "Tone sent",
+     "click": "#l4sent [data-v=\"{v}\"]",
+     "check": "#l4sent [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "label": "Tone 1"
+      },
+      {
+       "value": "1",
+       "label": "Tone 2"
+      },
+      {
+       "value": "2",
+       "label": "Tone 3"
+      },
+      {
+       "value": "3",
+       "label": "Tone 4"
+      }
+     ]
+    }
+   ],
+   "click": [
+    "#l4step [data-v=\"b\"]"
+   ]
+  },
+  {
+   "name": "mfsk-bandwidth",
+   "title": "Bandwidth needed by 2, 4, 8, and 16 tones",
+   "group": "Learn, Lesson 4: MFSK (Multiple Frequency Shift Keying): more frequencies",
+   "mode": "learn",
+   "lesson": 4,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "tones",
+     "label": "Number of tones",
+     "click": "#l4bm [data-v=\"{v}\"]",
+     "check": "#l4bm [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "4",
+     "options": [
+      {
+       "value": "2",
+       "label": "2 tones"
+      },
+      {
+       "value": "4",
+       "label": "4 tones"
+      },
+      {
+       "value": "8",
+       "label": "8 tones"
+      },
+      {
+       "value": "16",
+       "label": "16 tones"
+      }
+     ]
+    },
+    {
+     "key": "rate",
+     "label": "Bit rate in Mbps (megabits per second)",
+     "input": "#l4rate",
+     "default": 12,
+     "min": 0.001,
+     "max": 100000,
+     "integer": false
+    }
+   ],
+   "click": [
+    "#l4step [data-v=\"c\"]"
+   ]
+  },
+  {
+   "name": "bpsk",
+   "title": "BPSK (Binary Phase Shift Keying): 1 bit per symbol",
+   "group": "Learn, Lesson 5: PSK (Phase Shift Keying) and the constellation diagram",
+   "mode": "learn",
+   "lesson": 5,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "bits",
+     "label": "Bits (1 to 8 zeros and ones)",
+     "input": "#l5bits",
+     "default": "1011001",
+     "pattern": "[01]{1,8}",
+     "example": "1100"
+    }
+   ]
+  },
+  {
+   "name": "constellation",
+   "title": "Reading a constellation diagram: one QPSK (Quadrature Phase Shift Keying) symbol",
+   "group": "Learn, Lesson 5: PSK (Phase Shift Keying) and the constellation diagram",
+   "mode": "learn",
+   "lesson": 5,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "symbol",
+     "label": "QPSK symbol, by its phase",
+     "click": "#l5sym [data-v=\"{v}\"]",
+     "check": "#l5sym [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "label": "45°"
+      },
+      {
+       "value": "1",
+       "label": "135°"
+      },
+      {
+       "value": "2",
+       "label": "225°"
+      },
+      {
+       "value": "3",
+       "label": "315°"
+      }
+     ]
+    }
+   ],
+   "click": [
+    "#l5step [data-v=\"b\"]"
+   ]
+  },
+  {
+   "name": "psk",
+   "title": "More phases: the PSK (Phase Shift Keying) signal and its constellation",
+   "group": "Learn, Lesson 5: PSK (Phase Shift Keying) and the constellation diagram",
+   "mode": "learn",
+   "lesson": 5,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#l5t",
+    "#l5stats"
+   ],
+   "params": [
+    {
+     "key": "phases",
+     "label": "Number of phases",
+     "click": "#l5m [data-v=\"{v}\"]",
+     "check": "#l5m [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "qpsk",
+     "options": [
+      {
+       "value": "bpsk",
+       "label": "2 (BPSK)"
+      },
+      {
+       "value": "qpsk",
+       "label": "4 (QPSK)"
+      },
+      {
+       "value": "psk8",
+       "label": "8 (8-PSK)"
+      }
+     ]
+    },
+    {
+     "key": "bits",
+     "label": "Bits (1 to 12 zeros and ones)",
+     "input": "#l5bits3",
+     "default": "101100011110",
+     "pattern": "[01]{1,12}",
+     "example": "1100"
+    },
+    {
+     "key": "rate",
+     "label": "Bit rate in Mbps (megabits per second)",
+     "input": "#l5rate",
+     "default": 12,
+     "min": 0.001,
+     "max": 100000,
+     "integer": false
+    }
+   ],
+   "click": [
+    "#l5step [data-v=\"c\"]"
+   ]
+  },
+  {
+   "name": "roll-off",
+   "title": "Smooth symbols: QPSK (Quadrature Phase Shift Keying) smoothed with roll-off r",
+   "group": "Learn, Lesson 5: PSK (Phase Shift Keying) and the constellation diagram",
+   "mode": "learn",
+   "lesson": 5,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "r",
+     "label": "Roll-off r",
+     "click": "#l5r [data-v=\"{v}\"]",
+     "check": "#l5r [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "0.25",
+     "options": [
+      {
+       "value": "0",
+       "label": "0"
+      },
+      {
+       "value": "0.25",
+       "label": "0.25"
+      },
+      {
+       "value": "0.5",
+       "label": "0.5"
+      },
+      {
+       "value": "1",
+       "label": "1"
+      }
+     ]
+    }
+   ],
+   "click": [
+    "#l5step [data-v=\"d\"]"
+   ]
+  },
+  {
+   "name": "dpsk-problem",
+   "title": "BPSK (Binary Phase Shift Keying) read by a receiver without a reference phase",
+   "group": "Learn, Lesson 6: DPSK (Differential Phase Shift Keying): bits in the phase change",
+   "mode": "learn",
+   "lesson": 6,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "bits",
+     "label": "Bits (1 to 8 zeros and ones)",
+     "input": "#l6bitsA",
+     "default": "1011001",
+     "pattern": "[01]{1,8}",
+     "example": "1100"
+    }
+   ]
+  },
+  {
+   "name": "dpsk",
+   "title": "Bits in the phase change: DBPSK (Differential Binary Phase Shift Keying) and DQPSK (Differential Quadrature PSK)",
+   "group": "Learn, Lesson 6: DPSK (Differential Phase Shift Keying): bits in the phase change",
+   "mode": "learn",
+   "lesson": 6,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#l6t",
+    "#l6st",
+    "#lfig .card > ul.list",
+    "#lfig .figctls .row:has(#l6bitsB)"
+   ],
+   "params": [
+    {
+     "key": "scheme",
+     "label": "Scheme",
+     "click": "#l6m [data-v=\"{v}\"]",
+     "check": "#l6m [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "dbpsk",
+     "options": [
+      {
+       "value": "dbpsk",
+       "label": "DBPSK: 1 bit"
+      },
+      {
+       "value": "dqpsk",
+       "label": "DQPSK: 2 bits"
+      }
+     ]
+    },
+    {
+     "key": "bits",
+     "label": "Bits (1 to 8 zeros and ones)",
+     "input": "#l6bitsB",
+     "default": "1011001",
+     "pattern": "[01]{1,8}",
+     "example": "1100"
+    }
+   ],
+   "click": [
+    "#l6step [data-v=\"b\"]"
+   ]
+  },
+  {
+   "name": "dpsk-error",
+   "title": "One wrong symbol, two wrong bits",
+   "group": "Learn, Lesson 6: DPSK (Differential Phase Shift Keying): bits in the phase change",
+   "mode": "learn",
+   "lesson": 6,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "wrong",
+     "label": "Symbol received wrong",
+     "click": "#l6bad [data-v=\"{v}\"]",
+     "check": "#l6bad [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "3",
+     "options": [
+      {
+       "value": "0",
+       "label": "None"
+      },
+      {
+       "value": "1",
+       "label": "1"
+      },
+      {
+       "value": "2",
+       "label": "2"
+      },
+      {
+       "value": "3",
+       "label": "3"
+      },
+      {
+       "value": "4",
+       "label": "4"
+      },
+      {
+       "value": "5",
+       "label": "5"
+      },
+      {
+       "value": "6",
+       "label": "6"
+      },
+      {
+       "value": "7",
+       "label": "7"
+      },
+      {
+       "value": "8",
+       "label": "8"
+      }
+     ]
+    }
+   ],
+   "click": [
+    "#l6step [data-v=\"c\"]"
+   ]
+  },
+  {
+   "name": "qam",
+   "title": "Amplitude and phase together: the QAM (Quadrature Amplitude Modulation) signal and its constellation",
+   "group": "Learn, Lesson 7: QAM (Quadrature Amplitude Modulation) and noise",
+   "mode": "learn",
+   "lesson": 7,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#l7t",
+    "#l7stats"
+   ],
+   "params": [
+    {
+     "key": "scheme",
+     "label": "Scheme",
+     "click": "#l7m [data-v=\"{v}\"]",
+     "check": "#l7m [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "qam16",
+     "options": [
+      {
+       "value": "qam16",
+       "label": "16-QAM"
+      },
+      {
+       "value": "qam64",
+       "label": "64-QAM"
+      }
+     ]
+    },
+    {
+     "key": "bits",
+     "label": "Bits (1 to 24 zeros and ones)",
+     "input": "#l7bits",
+     "default": "101011110011010110001101",
+     "pattern": "[01]{1,24}",
+     "example": "1100"
+    }
+   ]
+  },
+  {
+   "name": "snr",
+   "title": "What SNR (signal-to-noise ratio) means",
+   "group": "Learn, Lesson 7: QAM (Quadrature Amplitude Modulation) and noise",
+   "mode": "learn",
+   "lesson": 7,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "snr",
+     "label": "SNR (signal-to-noise ratio) in dB (decibels)",
+     "input": "#l7snrs",
+     "default": 10,
+     "min": -10,
+     "max": 30
+    }
+   ],
+   "click": [
+    "#l7step [data-v=\"s\"]"
+   ]
+  },
+  {
+   "name": "noise",
+   "title": "500 symbols received with noise",
+   "group": "Learn, Lesson 7: QAM (Quadrature Amplitude Modulation) and noise",
+   "mode": "learn",
+   "lesson": 7,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "scheme",
+     "label": "Scheme",
+     "click": "#l7mb [data-v=\"{v}\"]",
+     "check": "#l7mb [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "qam16",
+     "options": [
+      {
+       "value": "qpsk",
+       "label": "QPSK"
+      },
+      {
+       "value": "qam16",
+       "label": "16-QAM"
+      },
+      {
+       "value": "qam64",
+       "label": "64-QAM"
+      }
+     ]
+    },
+    {
+     "key": "snr",
+     "label": "SNR (signal-to-noise ratio) in dB (decibels)",
+     "input": "#l7snr",
+     "default": 14,
+     "min": 0,
+     "max": 30
+    }
+   ],
+   "click": [
+    "#l7step [data-v=\"b\"]"
+   ]
+  },
+  {
+   "name": "three-schemes",
+   "title": "The same noise on three schemes",
+   "group": "Learn, Lesson 7: QAM (Quadrature Amplitude Modulation) and noise",
+   "mode": "learn",
+   "lesson": 7,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "snr",
+     "label": "SNR (signal-to-noise ratio) in dB (decibels)",
+     "input": "#l7snrc",
+     "default": 18,
+     "min": 0,
+     "max": 30
+    }
+   ],
+   "click": [
+    "#l7step [data-v=\"c\"]"
+   ]
+  },
+  {
+   "name": "energy-per-bit",
+   "title": "Energy per bit: Eb/N0 (energy per bit ÷ noise) from Es/N0 (energy per symbol ÷ noise)",
+   "group": "Learn, Lesson 8: Bit errors and efficiency",
+   "mode": "learn",
+   "lesson": 8,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "es",
+     "label": "Es/N0 in dB",
+     "input": "#l8es",
+     "default": 14,
+     "min": 0,
+     "max": 30
+    },
+    {
+     "key": "scheme",
+     "label": "Scheme in the tiles",
+     "click": "#l8ma [data-v=\"{v}\"]",
+     "check": "#l8ma [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "qam16",
+     "options": [
+      {
+       "value": "bpsk",
+       "label": "BPSK (Binary PSK)"
+      },
+      {
+       "value": "qpsk",
+       "label": "QPSK (Quadrature PSK)"
+      },
+      {
+       "value": "psk8",
+       "label": "8-PSK (8 phases)"
+      },
+      {
+       "value": "qam16",
+       "label": "16-QAM"
+      },
+      {
+       "value": "qam64",
+       "label": "64-QAM"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ber",
+   "title": "BER (bit error rate) curves against Eb/N0",
+   "group": "Learn, Lesson 8: Bit errors and efficiency",
+   "mode": "learn",
+   "lesson": 8,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#l8t",
+    "#l8st",
+    "#l8stats"
+   ],
+   "params": [
+    {
+     "key": "scheme",
+     "label": "Scheme",
+     "click": "#l8mb [data-v=\"{v}\"]",
+     "check": "#l8mb [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "qpsk",
+     "options": [
+      {
+       "value": "bpsk",
+       "label": "BPSK (Binary PSK)"
+      },
+      {
+       "value": "qpsk",
+       "label": "QPSK (Quadrature PSK)"
+      },
+      {
+       "value": "dbpsk",
+       "label": "DBPSK (Differential Binary PSK)"
+      },
+      {
+       "value": "psk8",
+       "label": "8-PSK (8 phases)"
+      },
+      {
+       "value": "qam16",
+       "label": "16-QAM"
+      },
+      {
+       "value": "qam64",
+       "label": "64-QAM"
+      },
+      {
+       "value": "bfsk",
+       "label": "BFSK (Binary FSK)"
+      },
+      {
+       "value": "fsk4",
+       "label": "4-FSK (4 tones)"
+      }
+     ]
+    },
+    {
+     "key": "eb",
+     "label": "Eb/N0 in dB",
+     "input": "#l8eb",
+     "default": 9,
+     "min": 0,
+     "max": 20,
+     "integer": false
+    }
+   ],
+   "click": [
+    "#l8step [data-v=\"b\"]"
+   ]
+  },
+  {
+   "name": "efficiency",
+   "title": "Bandwidth efficiency against the Eb/N0 each scheme needs",
+   "group": "Learn, Lesson 8: Bit errors and efficiency",
+   "mode": "learn",
+   "lesson": 8,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#l8t",
+    "#l8st",
+    "#l8stats"
+   ],
+   "params": [
+    {
+     "key": "scheme",
+     "label": "Scheme in the tiles",
+     "input": "#l8mc",
+     "default": "qam16",
+     "options": [
+      {
+       "value": "bpsk",
+       "label": "BPSK (Binary PSK)"
+      },
+      {
+       "value": "qpsk",
+       "label": "QPSK (Quadrature PSK)"
+      },
+      {
+       "value": "psk8",
+       "label": "8-PSK (8 phases)"
+      },
+      {
+       "value": "qam16",
+       "label": "16-QAM"
+      },
+      {
+       "value": "qam64",
+       "label": "64-QAM"
+      },
+      {
+       "value": "qam256",
+       "label": "256-QAM"
+      },
+      {
+       "value": "dbpsk",
+       "label": "DBPSK (Differential Binary PSK)"
+      },
+      {
+       "value": "ask",
+       "label": "ASK"
+      },
+      {
+       "value": "bfsk",
+       "label": "BFSK (Binary FSK)"
+      },
+      {
+       "value": "fsk4",
+       "label": "4-FSK (4 tones)"
+      },
+      {
+       "value": "fsk8",
+       "label": "8-FSK (8 tones)"
+      }
+     ]
+    },
+    {
+     "key": "target",
+     "label": "Target BER",
+     "click": "#l8tg [data-v=\"{v}\"]",
+     "check": "#l8tg [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "5",
+     "options": [
+      {
+       "value": "3",
+       "label": "10⁻³"
+      },
+      {
+       "value": "5",
+       "label": "10⁻⁵"
+      },
+      {
+       "value": "6",
+       "label": "10⁻⁶"
+      }
+     ]
+    }
+   ],
+   "click": [
+    "#l8step [data-v=\"c\"]"
+   ]
+  },
+  {
+   "name": "subcarriers",
+   "title": "Five OFDM (Orthogonal Frequency-Division Multiplexing) subcarriers 1 ÷ T apart",
+   "group": "Learn, Lesson 9: OFDM (Orthogonal Frequency-Division Multiplexing): many subcarriers",
+   "mode": "learn",
+   "lesson": 9,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "read",
+     "label": "Receiver reads subcarrier",
+     "click": "#l9sel [data-v=\"{v}\"]",
+     "check": "#l9sel [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "label": "Subcarrier 1"
+      },
+      {
+       "value": "1",
+       "label": "Subcarrier 2"
+      },
+      {
+       "value": "2",
+       "label": "Subcarrier 3"
+      },
+      {
+       "value": "3",
+       "label": "Subcarrier 4"
+      },
+      {
+       "value": "4",
+       "label": "Subcarrier 5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "orthogonal",
+   "title": "Why the other subcarriers add zero: the product averaged over one symbol time",
+   "group": "Learn, Lesson 9: OFDM (Orthogonal Frequency-Division Multiplexing): many subcarriers",
+   "mode": "learn",
+   "lesson": 9,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "wave",
+     "label": "What arrives",
+     "click": "#l9k [data-v=\"{v}\"]",
+     "check": "#l9k [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "one",
+     "options": [
+      {
+       "value": "same",
+       "label": "Subcarrier 2 itself"
+      },
+      {
+       "value": "one",
+       "label": "Subcarrier 3"
+      },
+      {
+       "value": "two",
+       "label": "Subcarrier 4"
+      },
+      {
+       "value": "half",
+       "label": "Half a cycle more"
+      }
+     ]
+    }
+   ],
+   "click": [
+    "#l9step [data-v=\"b\"]"
+   ]
+  },
+  {
+   "name": "wifi-channel",
+   "title": "The 802.11a and 802.11g channel: 64 slots",
+   "group": "Learn, Lesson 9: OFDM (Orthogonal Frequency-Division Multiplexing): many subcarriers",
+   "mode": "learn",
+   "lesson": 9,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [],
+   "click": [
+    "#l9step [data-v=\"c\"]"
+   ]
+  },
+  {
+   "name": "echoes",
+   "title": "The same echo against one fast carrier and against OFDM (Orthogonal Frequency-Division Multiplexing) symbols",
+   "group": "Learn, Lesson 10: OFDM (Orthogonal Frequency-Division Multiplexing): echoes and Wi-Fi rates",
+   "mode": "learn",
+   "lesson": 10,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "delay",
+     "label": "Echo delay in µs (microseconds)",
+     "input": "#l10d",
+     "default": 0.5,
+     "min": 0.1,
+     "max": 1.5,
+     "integer": false
+    }
+   ]
+  },
+  {
+   "name": "guard",
+   "title": "The guard interval: one subcarrier with an echo",
+   "group": "Learn, Lesson 10: OFDM (Orthogonal Frequency-Division Multiplexing): echoes and Wi-Fi rates",
+   "mode": "learn",
+   "lesson": 10,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#l10stats"
+   ],
+   "params": [
+    {
+     "key": "delay",
+     "label": "Echo delay in µs (microseconds)",
+     "input": "#l10d",
+     "default": 0.5,
+     "min": 0.1,
+     "max": 1.5,
+     "integer": false
+    },
+    {
+     "key": "guard",
+     "label": "Guard holds",
+     "click": "#l10g [data-v=\"{v}\"]",
+     "check": "#l10g [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "copy",
+     "options": [
+      {
+       "value": "copy",
+       "label": "A copy of the end"
+      },
+      {
+       "value": "quiet",
+       "label": "Silent"
+      }
+     ]
+    }
+   ],
+   "click": [
+    "#l10step [data-v=\"b\"]"
+   ]
+  },
+  {
+   "name": "wifi-rates",
+   "title": "802.11a and 802.11g rates and the signal each needs",
+   "group": "Learn, Lesson 10: OFDM (Orthogonal Frequency-Division Multiplexing): echoes and Wi-Fi rates",
+   "mode": "learn",
+   "lesson": 10,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [
+    {
+     "key": "rate",
+     "label": "Wi-Fi rate",
+     "click": "#l10r [data-v=\"{v}\"]",
+     "check": "#l10r [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "7",
+     "options": [
+      {
+       "value": "0",
+       "label": "6 Mbps"
+      },
+      {
+       "value": "1",
+       "label": "9 Mbps"
+      },
+      {
+       "value": "2",
+       "label": "12 Mbps"
+      },
+      {
+       "value": "3",
+       "label": "18 Mbps"
+      },
+      {
+       "value": "4",
+       "label": "24 Mbps"
+      },
+      {
+       "value": "5",
+       "label": "36 Mbps"
+      },
+      {
+       "value": "6",
+       "label": "48 Mbps"
+      },
+      {
+       "value": "7",
+       "label": "54 Mbps"
+      }
+     ]
+    },
+    {
+     "key": "power",
+     "label": "Received signal in dBm (decibels relative to 1 milliwatt)",
+     "input": "#l10pw",
+     "default": -60,
+     "min": -90,
+     "max": -50
+    }
+   ],
+   "click": [
+    "#l10step [data-v=\"c\"]"
+   ]
+  },
+  {
+   "name": "dsss",
+   "title": "DSSS (Direct-Sequence Spread Spectrum): three bits spread over 11 chips each",
+   "group": "Learn, Lesson 11: Spread spectrum",
+   "mode": "learn",
+   "lesson": 11,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#l11stats",
+    "#l11t",
+    "#l11st"
+   ],
+   "params": [
+    {
+     "key": "interferer",
+     "label": "Interferer",
+     "click": "#l11it [data-v=\"{v}\"]",
+     "check": "#l11it [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "on",
+     "options": [
+      {
+       "value": "on",
+       "label": "Strong interferer"
+      },
+      {
+       "value": "off",
+       "label": "None"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cdma",
+   "title": "CDMA (Code Division Multiple Access): two users on one band",
+   "group": "Learn, Lesson 11: Spread spectrum",
+   "mode": "learn",
+   "lesson": 11,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#l11t",
+    "#l11st",
+    "#l11stats"
+   ],
+   "params": [
+    {
+     "key": "receiver",
+     "label": "Receiver uses the code of",
+     "click": "#l11who [data-v=\"{v}\"]",
+     "check": "#l11who [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "A",
+     "options": [
+      {
+       "value": "A",
+       "label": "User A"
+      },
+      {
+       "value": "B",
+       "label": "User B"
+      }
+     ]
+    },
+    {
+     "key": "codes",
+     "label": "User B's code",
+     "click": "#l11orth [data-v=\"{v}\"]",
+     "check": "#l11orth [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "orth",
+     "options": [
+      {
+       "value": "orth",
+       "label": "Orthogonal to A's"
+      },
+      {
+       "value": "not",
+       "label": "Not orthogonal"
+      }
+     ]
+    }
+   ],
+   "click": [
+    "#l11step [data-v=\"b\"]"
+   ]
+  },
+  {
+   "name": "hopping",
+   "title": "FHSS (Frequency-Hopping Spread Spectrum): Bluetooth hops next to a Wi-Fi network",
+   "group": "Learn, Lesson 11: Spread spectrum",
+   "mode": "learn",
+   "lesson": 11,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#l11t",
+    "#l11stats"
+   ],
+   "params": [
+    {
+     "key": "hopping",
+     "label": "Hopping",
+     "click": "#l11hop [data-v=\"{v}\"]",
+     "check": "#l11hop [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "plain",
+     "options": [
+      {
+       "value": "plain",
+       "label": "Over all 79 channels"
+      },
+      {
+       "value": "adapt",
+       "label": "Adaptive: skip busy channels"
+      }
+     ]
+    }
+   ],
+   "click": [
+    "#l11step [data-v=\"c\"]"
+   ]
+  },
+  {
+   "name": "chirps",
+   "title": "CSS (Chirp Spread Spectrum): LoRa (Long Range) chirps",
+   "group": "Learn, Lesson 11: Spread spectrum",
+   "mode": "learn",
+   "lesson": 11,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#l11t",
+    "#l11stats"
+   ],
+   "params": [
+    {
+     "key": "sf",
+     "label": "Spreading factor, SF",
+     "click": "#l11sf [data-v=\"{v}\"]",
+     "check": "#l11sf [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "7",
+     "options": [
+      {
+       "value": "7",
+       "label": "7"
+      },
+      {
+       "value": "8",
+       "label": "8"
+      },
+      {
+       "value": "9",
+       "label": "9"
+      },
+      {
+       "value": "10",
+       "label": "10"
+      },
+      {
+       "value": "11",
+       "label": "11"
+      },
+      {
+       "value": "12",
+       "label": "12"
+      }
+     ]
+    }
+   ],
+   "click": [
+    "#l11step [data-v=\"d\"]"
+   ]
+  },
+  {
+   "name": "compare-ask-fsk",
+   "title": "Side by side: ASK (Amplitude Shift Keying), BFSK (Binary Frequency Shift Keying), and 4-FSK (4 tones)",
+   "group": "Learn, Lesson 12: All schemes side by side",
+   "mode": "learn",
+   "lesson": 12,
+   "keep": [
+    "@controls",
+    "#lfig .figctls",
+    "#l12cards > .cmpcard:nth-child(n+1):nth-child(-n+3)"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#l12cards .usedin",
+    "#l12cards .procon",
+    "#l12cards .cmpbody li:nth-child(5)",
+    "#l12cards .cmpbody li:nth-child(6)"
+   ],
+   "params": [
+    {
+     "key": "rate",
+     "label": "Bit rate in Mbps (megabits per second)",
+     "input": "#l12rate",
+     "default": 12,
+     "min": 0.001,
+     "max": 100000,
+     "integer": false
+    },
+    {
+     "key": "snr",
+     "label": "SNR (signal-to-noise ratio) in dB (decibels)",
+     "input": "#l12snr",
+     "default": 12,
+     "min": 0,
+     "max": 30
+    }
+   ]
+  },
+  {
+   "name": "compare-psk",
+   "title": "Side by side: BPSK (Binary Phase Shift Keying), DBPSK (Differential Binary PSK), and QPSK (Quadrature PSK)",
+   "group": "Learn, Lesson 12: All schemes side by side",
+   "mode": "learn",
+   "lesson": 12,
+   "keep": [
+    "@controls",
+    "#lfig .figctls",
+    "#l12cards > .cmpcard:nth-child(n+4):nth-child(-n+6)"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#l12cards .usedin",
+    "#l12cards .procon",
+    "#l12cards .cmpbody li:nth-child(5)",
+    "#l12cards .cmpbody li:nth-child(6)"
+   ],
+   "params": [
+    {
+     "key": "rate",
+     "label": "Bit rate in Mbps (megabits per second)",
+     "input": "#l12rate",
+     "default": 12,
+     "min": 0.001,
+     "max": 100000,
+     "integer": false
+    },
+    {
+     "key": "snr",
+     "label": "SNR (signal-to-noise ratio) in dB (decibels)",
+     "input": "#l12snr",
+     "default": 12,
+     "min": 0,
+     "max": 30
+    }
+   ]
+  },
+  {
+   "name": "compare-qam",
+   "title": "Side by side: 8-PSK (Phase Shift Keying), 16-QAM (Quadrature Amplitude Modulation), and 64-QAM",
+   "group": "Learn, Lesson 12: All schemes side by side",
+   "mode": "learn",
+   "lesson": 12,
+   "keep": [
+    "@controls",
+    "#lfig .figctls",
+    "#l12cards > .cmpcard:nth-child(n+7):nth-child(-n+9)"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#l12cards .usedin",
+    "#l12cards .procon",
+    "#l12cards .cmpbody li:nth-child(5)",
+    "#l12cards .cmpbody li:nth-child(6)"
+   ],
+   "params": [
+    {
+     "key": "rate",
+     "label": "Bit rate in Mbps (megabits per second)",
+     "input": "#l12rate",
+     "default": 12,
+     "min": 0.001,
+     "max": 100000,
+     "integer": false
+    },
+    {
+     "key": "snr",
+     "label": "SNR (signal-to-noise ratio) in dB (decibels)",
+     "input": "#l12snr",
+     "default": 12,
+     "min": 0,
+     "max": 30
+    }
+   ]
+  },
+  {
+   "name": "used-amplitude-frequency",
+   "title": "Where it is used: on-off keying, ASK (Amplitude Shift Keying), FSK (Frequency Shift Keying), and MFSK (Multiple Frequency Shift Keying)",
+   "group": "Learn, Lesson 12: All schemes side by side",
+   "mode": "learn",
+   "lesson": 12,
+   "keep": [
+    "#lfig .techlist > li:nth-child(n+1):nth-child(-n+3)"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [],
+   "click": [
+    "#l12step [data-v=\"b\"]"
+   ]
+  },
+  {
+   "name": "used-phase",
+   "title": "Where it is used: CSS (Chirp Spread Spectrum), BPSK (Binary Phase Shift Keying), and QPSK (Quadrature PSK)",
+   "group": "Learn, Lesson 12: All schemes side by side",
+   "mode": "learn",
+   "lesson": 12,
+   "keep": [
+    "#lfig .techlist > li:nth-child(n+4):nth-child(-n+6)"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [],
+   "click": [
+    "#l12step [data-v=\"b\"]"
+   ]
+  },
+  {
+   "name": "used-dense",
+   "title": "Where it is used: 8-PSK, APSK (Amplitude and Phase Shift Keying), and QAM (Quadrature Amplitude Modulation)",
+   "group": "Learn, Lesson 12: All schemes side by side",
+   "mode": "learn",
+   "lesson": 12,
+   "keep": [
+    "#lfig .techlist > li:nth-child(n+7):nth-child(-n+9)"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [],
+   "click": [
+    "#l12step [data-v=\"b\"]"
+   ]
+  },
+  {
+   "name": "used-other",
+   "title": "Where it is used: PAM (Pulse Amplitude Modulation), OFDM (Orthogonal Frequency-Division Multiplexing), and spread spectrum",
+   "group": "Learn, Lesson 12: All schemes side by side",
+   "mode": "learn",
+   "lesson": 12,
+   "keep": [
+    "#lfig .techlist > li:nth-child(n+10):nth-child(-n+12)"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote"
+   ],
+   "params": [],
+   "click": [
+    "#l12step [data-v=\"b\"]"
+   ]
+  },
+  {
+   "name": "real-links",
+   "title": "Real links: the modulation each technology uses (entries 1 to 4 of a group; the rest are in real-links-2 and real-links-3)",
+   "group": "Real links (reference page)",
+   "mode": "learn",
+   "lesson": 13,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#lfig .groupintro",
+    "#lfig .techlist > li p:nth-of-type(n+2)",
+    "#lfig .techlist > li:nth-child(n+5)"
+   ],
+   "params": [
+    {
+     "key": "group",
+     "label": "Group",
+     "click": "#rlg [data-v=\"{v}\"]",
+     "check": "#rlg [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "wifi",
+     "options": [
+      {
+       "value": "cell",
+       "label": "Cellular"
+      },
+      {
+       "value": "wifi",
+       "label": "Wi-Fi"
+      },
+      {
+       "value": "short",
+       "label": "Short range and Internet of Things"
+      },
+      {
+       "value": "bcast",
+       "label": "Broadcast and satellite"
+      },
+      {
+       "value": "wire",
+       "label": "Cable and phone lines"
+      },
+      {
+       "value": "fiber",
+       "label": "Fiber"
+      },
+      {
+       "value": "radio",
+       "label": "Two-way and emergency radio"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "real-links-2",
+   "title": "Real links, entries 5 to 8 of a group (Cellular, Short range and Internet of Things, Broadcast and satellite)",
+   "group": "Real links (reference page)",
+   "mode": "learn",
+   "lesson": 13,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#lfig .groupintro",
+    "#lfig .techlist > li p:nth-of-type(n+2)",
+    "#lfig .techlist > li:nth-child(-n+4)",
+    "#lfig .techlist > li:nth-child(n+9)"
+   ],
+   "params": [
+    {
+     "key": "group",
+     "label": "Group",
+     "click": "#rlg [data-v=\"{v}\"]",
+     "check": "#rlg [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "short",
+     "options": [
+      {
+       "value": "cell",
+       "label": "Cellular"
+      },
+      {
+       "value": "short",
+       "label": "Short range and Internet of Things"
+      },
+      {
+       "value": "bcast",
+       "label": "Broadcast and satellite"
+      }
+     ]
+    }
+   ],
+   "click": [
+    "#rlg [data-v=\"short\"]"
+   ]
+  },
+  {
+   "name": "real-links-3",
+   "title": "Real links, entry 9 on (Short range and Internet of Things)",
+   "group": "Real links (reference page)",
+   "mode": "learn",
+   "lesson": 13,
+   "keep": [
+    "@controls",
+    "#lfig"
+   ],
+   "hide": [
+    "#lfig .card > p.note",
+    "#lfig .cmdnote",
+    "#lfig .groupintro",
+    "#lfig .techlist > li p:nth-of-type(n+2)",
+    "#lfig .techlist > li:nth-child(-n+8)"
+   ],
+   "params": [
+    {
+     "key": "group",
+     "label": "Group",
+     "click": "#rlg [data-v=\"{v}\"]",
+     "check": "#rlg [data-v=\"{v}\"][aria-pressed=\"true\"]",
+     "default": "short",
+     "options": [
+      {
+       "value": "short",
+       "label": "Short range and Internet of Things"
+      }
+     ]
+    }
+   ],
+   "click": [
+    "#rlg [data-v=\"short\"]"
+   ]
+  },
+  {
+   "name": "calc-signal",
+   "title": "The signal and every symbol of the scheme",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#c_sch << .card",
+    "#c_sig << .card"
+   ],
+   "hide": [
+    "#view-calc > .card:first-child > h2",
+    "#view-calc > .card:first-child > h2 + p",
+    "#view-calc > .card:first-child > details",
+    "#c_title",
+    "#c_st",
+    "#view-calc .card:has(#c_sig) > p.note",
+    "#view-calc > .card:first-child > p.note",
+    "#view-calc .row:has(#c_rate)"
+   ],
+   "params": [
+    {
+     "key": "scheme",
+     "label": "Scheme",
+     "default": "qpsk",
+     "options": [
+      {
+       "value": "ask",
+       "label": "ASK"
+      },
+      {
+       "value": "bfsk",
+       "label": "BFSK (Binary FSK)"
+      },
+      {
+       "value": "fsk4",
+       "label": "4-FSK (4 tones)"
+      },
+      {
+       "value": "fsk8",
+       "label": "8-FSK (8 tones)"
+      },
+      {
+       "value": "bpsk",
+       "label": "BPSK (Binary PSK)"
+      },
+      {
+       "value": "dbpsk",
+       "label": "DBPSK (Differential Binary PSK)"
+      },
+      {
+       "value": "qpsk",
+       "label": "QPSK (Quadrature PSK)"
+      },
+      {
+       "value": "dqpsk",
+       "label": "DQPSK (Differential Quadrature PSK)"
+      },
+      {
+       "value": "psk8",
+       "label": "8-PSK (8 phases)"
+      },
+      {
+       "value": "qam16",
+       "label": "16-QAM"
+      },
+      {
+       "value": "qam64",
+       "label": "64-QAM"
+      },
+      {
+       "value": "qam256",
+       "label": "256-QAM"
+      },
+      {
+       "value": "pam4",
+       "label": "PAM-4 (Pulse Amplitude Modulation, 4 levels)"
+      }
+     ]
+    },
+    {
+     "key": "bits",
+     "label": "Bits (1 to 64 zeros and ones)",
+     "default": "1011001001110100",
+     "pattern": "[01]{1,64}"
+    },
+    {
+     "key": "rate",
+     "label": "Bit rate in Mbps",
+     "default": 10,
+     "min": 0.001,
+     "max": 100000,
+     "integer": false
+    },
+    {
+     "key": "rolloff",
+     "label": "Roll-off r",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "0 (ideal pulses)"
+      },
+      {
+       "value": "0.25"
+      },
+      {
+       "value": "0.5"
+      },
+      {
+       "value": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "calc-noise",
+   "title": "Received points with noise",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#c_sch << .card",
+    "#c_cloud << .card"
+   ],
+   "hide": [
+    "#view-calc > .card:first-child > h2",
+    "#view-calc > .card:first-child > h2 + p",
+    "#view-calc > .card:first-child > details",
+    "#c_nbox p.note",
+    "#view-calc > .card:first-child > p.note",
+    "#view-calc .row:has(#c_rate)",
+    "#view-calc .row:has(#c_in)"
+   ],
+   "click": [
+    "#c_noise:not(:checked)"
+   ],
+   "params": [
+    {
+     "key": "scheme",
+     "label": "Scheme",
+     "default": "qpsk",
+     "options": [
+      {
+       "value": "ask",
+       "label": "ASK"
+      },
+      {
+       "value": "bfsk",
+       "label": "BFSK (Binary FSK)"
+      },
+      {
+       "value": "fsk4",
+       "label": "4-FSK (4 tones)"
+      },
+      {
+       "value": "fsk8",
+       "label": "8-FSK (8 tones)"
+      },
+      {
+       "value": "bpsk",
+       "label": "BPSK (Binary PSK)"
+      },
+      {
+       "value": "dbpsk",
+       "label": "DBPSK (Differential Binary PSK)"
+      },
+      {
+       "value": "qpsk",
+       "label": "QPSK (Quadrature PSK)"
+      },
+      {
+       "value": "dqpsk",
+       "label": "DQPSK (Differential Quadrature PSK)"
+      },
+      {
+       "value": "psk8",
+       "label": "8-PSK (8 phases)"
+      },
+      {
+       "value": "qam16",
+       "label": "16-QAM"
+      },
+      {
+       "value": "qam64",
+       "label": "64-QAM"
+      },
+      {
+       "value": "qam256",
+       "label": "256-QAM"
+      },
+      {
+       "value": "pam4",
+       "label": "PAM-4 (Pulse Amplitude Modulation, 4 levels)"
+      }
+     ]
+    },
+    {
+     "key": "bits",
+     "label": "Bits (1 to 64 zeros and ones)",
+     "default": "1011001001110100",
+     "pattern": "[01]{1,64}"
+    },
+    {
+     "key": "rate",
+     "label": "Bit rate in Mbps",
+     "default": 10,
+     "min": 0.001,
+     "max": 100000,
+     "integer": false
+    },
+    {
+     "key": "snr",
+     "label": "SNR in dB",
+     "default": 12,
+     "min": -2,
+     "max": 30
+    }
+   ]
+  }
+ ]
+}

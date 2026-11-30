@@ -1,0 +1,172 @@
+{
+ "widgets": [
+  {
+   "name": "reassembly",
+   "states": [
+    {
+     "label": "1400 bytes, 3 fragments",
+     "params": {
+      "example": "classic",
+      "speed": "4"
+     },
+     "click": [
+      "#l5all"
+     ]
+    },
+    {
+     "label": "One fragment lost",
+     "params": {
+      "example": "classic",
+      "lose": "1",
+      "speed": "4"
+     },
+     "click": [
+      "#l5all"
+     ]
+    },
+    {
+     "label": "A 3000-byte ping",
+     "params": {
+      "example": "ping",
+      "speed": "4"
+     },
+     "click": [
+      "#l5all"
+     ]
+    },
+    {
+     "label": "Fragmented twice",
+     "params": {
+      "example": "twice",
+      "speed": "4"
+     },
+     "click": [
+      "#l5all"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pmtud",
+   "states": [
+    {
+     "label": "Before the pings",
+     "params": {
+      "speed": "4"
+     }
+    },
+    {
+     "label": "Link 2 at 1400",
+     "params": {
+      "mtu2": "1400",
+      "speed": "4"
+     },
+     "click": [
+      "#l6go"
+     ]
+    },
+    {
+     "label": "Link 2 at 1500 (fits)",
+     "params": {
+      "mtu2": "1500",
+      "speed": "4"
+     },
+     "click": [
+      "#l6go"
+     ]
+    },
+    {
+     "label": "Link 2 at 576",
+     "params": {
+      "mtu2": "576",
+      "speed": "4"
+     },
+     "click": [
+      "#l6go"
+     ]
+    },
+    {
+     "label": "ping -M do (never fragment)",
+     "params": {
+      "command": "do",
+      "speed": "4"
+     },
+     "click": [
+      "#l6go"
+     ]
+    },
+    {
+     "label": "Windows ping -l (DF clear)",
+     "params": {
+      "command": "win",
+      "speed": "4"
+     },
+     "click": [
+      "#l6go"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ping-terminal",
+   "states": [
+    {
+     "label": "Before the pings",
+     "params": {
+      "speed": "4"
+     }
+    },
+    {
+     "label": "Link 2 at 1400",
+     "params": {
+      "mtu2": "1400",
+      "speed": "4"
+     },
+     "click": [
+      "#l6go"
+     ]
+    },
+    {
+     "label": "Link 2 at 1500 (fits)",
+     "params": {
+      "mtu2": "1500",
+      "speed": "4"
+     },
+     "click": [
+      "#l6go"
+     ]
+    },
+    {
+     "label": "Link 2 at 576",
+     "params": {
+      "mtu2": "576",
+      "speed": "4"
+     },
+     "click": [
+      "#l6go"
+     ]
+    },
+    {
+     "label": "ping -M do (never fragment)",
+     "params": {
+      "command": "do",
+      "speed": "4"
+     },
+     "click": [
+      "#l6go"
+     ]
+    },
+    {
+     "label": "Windows ping -l (DF clear)",
+     "params": {
+      "command": "win",
+      "speed": "4"
+     },
+     "click": [
+      "#l6go"
+     ]
+    }
+   ]
+  }
+ ]
+}

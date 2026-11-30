@@ -1,0 +1,2820 @@
+{
+ "app": "Bandwidth and Latency Visualizer",
+ "published": "https://asammoud-rh.github.io/Communication_Networks/Visualizers/Link_Bandwidth_Visualizer/bandwidth-latency-visualizer.html",
+ "width": 960,
+ "widgets": [
+  {
+   "name": "bits-time",
+   "title": "Eight bits at two bandwidths, on the same time axis",
+   "group": "Learn, Lesson 1: A bit is a slice of time",
+   "mode": "learn",
+   "lesson": 1,
+   "keep": [
+    "#lctl",
+    "#l1ptime",
+    "#l1stats"
+   ],
+   "click": [
+    "#l1vtime"
+   ],
+   "params": [
+    {
+     "key": "rate",
+     "label": "Bandwidth",
+     "input": "#l1rate",
+     "default": "1000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps (kilobit per second)"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps (megabit per second)"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps (gigabit per second)"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "mult",
+     "label": "Compare with a link this many times faster",
+     "input": "#l1mult",
+     "default": "2",
+     "options": [
+      {
+       "value": "2",
+       "label": "2 times faster"
+      },
+      {
+       "value": "4",
+       "label": "4 times faster"
+      },
+      {
+       "value": "10",
+       "label": "10 times faster"
+      }
+     ]
+    },
+    {
+     "key": "medium",
+     "label": "Medium",
+     "input": "#l1med",
+     "default": "copper",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "Fiber (2.0 × 10⁸ m/s)"
+      },
+      {
+       "value": "copper",
+       "label": "Copper (2.3 × 10⁸ m/s)"
+      },
+      {
+       "value": "radio",
+       "label": "Radio or vacuum (3.0 × 10⁸ m/s)"
+      }
+     ]
+    }
+   ],
+   "hide": [
+    "#lctl > .segs",
+    ".relates"
+   ]
+  },
+  {
+   "name": "bits-wire",
+   "title": "The same bits on the wire, in meters",
+   "group": "Learn, Lesson 1: A bit is a slice of time",
+   "mode": "learn",
+   "lesson": 1,
+   "keep": [
+    "#lctl",
+    "#l1pwire",
+    "#l1stats"
+   ],
+   "click": [
+    "#l1vwire"
+   ],
+   "params": [
+    {
+     "key": "rate",
+     "label": "Bandwidth",
+     "input": "#l1rate",
+     "default": "1000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "mult",
+     "label": "Compare with a link this many times faster",
+     "input": "#l1mult",
+     "default": "2",
+     "options": [
+      {
+       "value": "2",
+       "label": "2 times faster"
+      },
+      {
+       "value": "4",
+       "label": "4 times faster"
+      },
+      {
+       "value": "10",
+       "label": "10 times faster"
+      }
+     ]
+    },
+    {
+     "key": "medium",
+     "label": "Medium",
+     "input": "#l1med",
+     "default": "copper",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "Fiber (2.0 × 10⁸ m/s)"
+      },
+      {
+       "value": "copper",
+       "label": "Copper (2.3 × 10⁸ m/s)"
+      },
+      {
+       "value": "radio",
+       "label": "Radio or vacuum (3.0 × 10⁸ m/s)"
+      }
+     ]
+    }
+   ],
+   "hide": [
+    "#lctl > .segs",
+    ".relates"
+   ]
+  },
+  {
+   "name": "units",
+   "title": "Unit converter: bits, bytes, KB (kilobytes) and KiB (kibibytes)",
+   "group": "Learn, Lesson 1: A bit is a slice of time",
+   "mode": "learn",
+   "lesson": 1,
+   "keep": [
+    "#l1cv << details"
+   ],
+   "open": [
+    "#l1cv << details"
+   ],
+   "params": [
+    {
+     "key": "value",
+     "label": "Size",
+     "input": "#l1cv",
+     "default": 1,
+     "min": 0,
+     "max": 1000000000000000.0,
+     "integer": false
+    },
+    {
+     "key": "unit",
+     "label": "Unit",
+     "input": "#l1cu",
+     "default": "MB",
+     "options": [
+      {
+       "value": "b",
+       "label": "bits"
+      },
+      {
+       "value": "B",
+       "label": "bytes"
+      },
+      {
+       "value": "KB",
+       "label": "KB (1,000 bytes)"
+      },
+      {
+       "value": "MB",
+       "label": "MB (10⁶ bytes)"
+      },
+      {
+       "value": "GB",
+       "label": "GB (10⁹ bytes)"
+      },
+      {
+       "value": "KiB",
+       "label": "KiB (1,024 bytes)"
+      },
+      {
+       "value": "MiB",
+       "label": "MiB (2²⁰ bytes)"
+      },
+      {
+       "value": "GiB",
+       "label": "GiB (2³⁰ bytes)"
+      }
+     ]
+    }
+   ],
+   "hide": [
+    "#lfig > details > summary",
+    ".relates"
+   ]
+  },
+  {
+   "name": "journey",
+   "title": "The packet travels from Host A to Host B",
+   "group": "Learn, Lesson 2: Three parts of latency",
+   "mode": "learn",
+   "lesson": 2,
+   "keep": [
+    "#lctl",
+    "#l2jour << .card"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Size in bytes",
+     "input": "#l2s",
+     "default": 1500,
+     "min": 1,
+     "max": 1000000000000.0
+    },
+    {
+     "key": "bw",
+     "label": "Bandwidth",
+     "input": "#l2bw",
+     "default": "10000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "dist",
+     "label": "Distance in km (kilometers)",
+     "input": "#l2d",
+     "default": 1000,
+     "min": 0,
+     "max": 10000000.0,
+     "integer": false
+    },
+    {
+     "key": "medium",
+     "label": "Medium",
+     "input": "#l2m",
+     "default": "fiber",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "Fiber (2.0 × 10⁸ m/s)"
+      },
+      {
+       "value": "copper",
+       "label": "Copper (2.3 × 10⁸ m/s)"
+      },
+      {
+       "value": "radio",
+       "label": "Radio or vacuum (3.0 × 10⁸ m/s)"
+      }
+     ]
+    },
+    {
+     "key": "queue",
+     "label": "Queuing delay in ms (milliseconds)",
+     "input": "#l2q",
+     "default": 1,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    }
+   ],
+   "hide": [
+    "#lfig > .card p.figtitle",
+    "#l2ev",
+    ".relates"
+   ]
+  },
+  {
+   "name": "journey-time",
+   "title": "The same journey on a time diagram (time runs down)",
+   "group": "Learn, Lesson 2: Three parts of latency",
+   "mode": "learn",
+   "lesson": 2,
+   "keep": [
+    "#lctl",
+    "#l2st << details"
+   ],
+   "open": [
+    "#l2st << details"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Size in bytes",
+     "input": "#l2s",
+     "default": 1500,
+     "min": 1,
+     "max": 1000000000000.0
+    },
+    {
+     "key": "bw",
+     "label": "Bandwidth",
+     "input": "#l2bw",
+     "default": "10000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "dist",
+     "label": "Distance in km (kilometers)",
+     "input": "#l2d",
+     "default": 1000,
+     "min": 0,
+     "max": 10000000.0,
+     "integer": false
+    },
+    {
+     "key": "medium",
+     "label": "Medium",
+     "input": "#l2m",
+     "default": "fiber",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "Fiber (2.0 × 10⁸ m/s)"
+      },
+      {
+       "value": "copper",
+       "label": "Copper (2.3 × 10⁸ m/s)"
+      },
+      {
+       "value": "radio",
+       "label": "Radio or vacuum (3.0 × 10⁸ m/s)"
+      }
+     ]
+    },
+    {
+     "key": "queue",
+     "label": "Queuing delay in ms (milliseconds)",
+     "input": "#l2q",
+     "default": 1,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    }
+   ],
+   "hide": [
+    "#lfig > details:nth-of-type(1) > summary",
+    ".relates"
+   ]
+  },
+  {
+   "name": "latency-parts",
+   "title": "Where the latency comes from: queue, transmit, and propagation",
+   "group": "Learn, Lesson 2: Three parts of latency",
+   "mode": "learn",
+   "lesson": 2,
+   "keep": [
+    "#lctl",
+    "#l2bar << details"
+   ],
+   "open": [
+    "#l2bar << details"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Size in bytes",
+     "input": "#l2s",
+     "default": 1500,
+     "min": 1,
+     "max": 1000000000000.0
+    },
+    {
+     "key": "bw",
+     "label": "Bandwidth",
+     "input": "#l2bw",
+     "default": "10000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "dist",
+     "label": "Distance in km (kilometers)",
+     "input": "#l2d",
+     "default": 1000,
+     "min": 0,
+     "max": 10000000.0,
+     "integer": false
+    },
+    {
+     "key": "medium",
+     "label": "Medium",
+     "input": "#l2m",
+     "default": "fiber",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "Fiber (2.0 × 10⁸ m/s)"
+      },
+      {
+       "value": "copper",
+       "label": "Copper (2.3 × 10⁸ m/s)"
+      },
+      {
+       "value": "radio",
+       "label": "Radio or vacuum (3.0 × 10⁸ m/s)"
+      }
+     ]
+    },
+    {
+     "key": "queue",
+     "label": "Queuing delay in ms (milliseconds)",
+     "input": "#l2q",
+     "default": 1,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    }
+   ],
+   "hide": [
+    "#lfig > details:nth-of-type(2) > summary",
+    ".relates"
+   ]
+  },
+  {
+   "name": "dominates",
+   "title": "Latency for each message size",
+   "group": "Learn, Lesson 3: Which part dominates?",
+   "mode": "learn",
+   "lesson": 3,
+   "params": [
+    {
+     "key": "bw1",
+     "label": "Link 1 bandwidth",
+     "input": "#l3ba",
+     "default": "100000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "delay1",
+     "label": "Link 1 one-way delay in ms (milliseconds)",
+     "input": "#l3da",
+     "default": 250,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    },
+    {
+     "key": "bw2",
+     "label": "Link 2 bandwidth",
+     "input": "#l3bb",
+     "default": "10000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "delay2",
+     "label": "Link 2 one-way delay in ms",
+     "input": "#l3db",
+     "default": 10,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    },
+    {
+     "key": "size",
+     "label": "Message size, as a power of 10 bytes (2 to 9)",
+     "input": "#l3sz",
+     "default": 5,
+     "min": 2,
+     "max": 9,
+     "integer": false
+    }
+   ],
+   "keep": [
+    "#lctl",
+    "#lfig"
+   ],
+   "hide": [
+    ".relates"
+   ]
+  },
+  {
+   "name": "pipe",
+   "title": "The link as a pipe",
+   "group": "Learn, Lesson 4: The pipe: delay × bandwidth",
+   "mode": "learn",
+   "lesson": 4,
+   "keep": [
+    "#lctl",
+    "#l4svg << .card"
+   ],
+   "params": [
+    {
+     "key": "delay",
+     "label": "One-way delay in ms (milliseconds)",
+     "input": "#l4d",
+     "default": 50,
+     "min": 0.001,
+     "max": 1000000.0,
+     "integer": false
+    },
+    {
+     "key": "bw",
+     "label": "Bandwidth",
+     "input": "#l4bw",
+     "default": "45000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "msg",
+     "label": "Message size",
+     "input": "#l4m",
+     "default": 1,
+     "min": 0,
+     "max": 1000000000000.0,
+     "integer": false
+    },
+    {
+     "key": "unit",
+     "label": "Message size unit",
+     "input": "#l4mu",
+     "default": "MB",
+     "options": [
+      {
+       "value": "b",
+       "label": "bits"
+      },
+      {
+       "value": "B",
+       "label": "bytes"
+      },
+      {
+       "value": "KB",
+       "label": "KB (1,000 bytes)"
+      },
+      {
+       "value": "MB",
+       "label": "MB (10⁶ bytes)"
+      },
+      {
+       "value": "GB",
+       "label": "GB (10⁹ bytes)"
+      },
+      {
+       "value": "KiB",
+       "label": "KiB (1,024 bytes)"
+      },
+      {
+       "value": "MiB",
+       "label": "MiB (2²⁰ bytes)"
+      },
+      {
+       "value": "GiB",
+       "label": "GiB (2³⁰ bytes)"
+      }
+     ]
+    },
+    {
+     "key": "show",
+     "label": "Show",
+     "input": "#l4mode",
+     "default": "one",
+     "options": [
+      {
+       "value": "one",
+       "label": "one way"
+      },
+      {
+       "value": "rtt",
+       "label": "a round trip"
+      }
+     ]
+    },
+    {
+     "key": "window",
+     "label": "Window in KB (kilobytes); blank for none",
+     "input": "#l4w",
+     "default": "",
+     "min": 0,
+     "max": 1000000000000,
+     "integer": false,
+     "blank": true
+    }
+   ],
+   "hide": [
+    ".relates"
+   ]
+  },
+  {
+   "name": "download",
+   "title": "The download, from request to completion",
+   "group": "Learn, Lesson 5: Bandwidth is not throughput",
+   "mode": "learn",
+   "lesson": 5,
+   "keep": [
+    "#lctl",
+    "#l5xfer << .card"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Size",
+     "input": "#l5s",
+     "default": 1,
+     "min": 1e-06,
+     "max": 1000000000.0,
+     "integer": false
+    },
+    {
+     "key": "unit",
+     "label": "Size unit",
+     "input": "#l5u",
+     "default": "MB",
+     "options": [
+      {
+       "value": "b",
+       "label": "bits"
+      },
+      {
+       "value": "B",
+       "label": "bytes"
+      },
+      {
+       "value": "KB",
+       "label": "KB (1,000 bytes)"
+      },
+      {
+       "value": "MB",
+       "label": "MB (10⁶ bytes)"
+      },
+      {
+       "value": "GB",
+       "label": "GB (10⁹ bytes)"
+      },
+      {
+       "value": "KiB",
+       "label": "KiB (1,024 bytes)"
+      },
+      {
+       "value": "MiB",
+       "label": "MiB (2²⁰ bytes)"
+      },
+      {
+       "value": "GiB",
+       "label": "GiB (2³⁰ bytes)"
+      }
+     ]
+    },
+    {
+     "key": "bw",
+     "label": "Bandwidth",
+     "input": "#l5bw",
+     "default": "1000000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "rtt",
+     "label": "RTT (round-trip time) in ms (milliseconds)",
+     "input": "#l5r",
+     "default": 100,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    }
+   ],
+   "hide": [
+    ".relates"
+   ]
+  },
+  {
+   "name": "rate-time",
+   "title": "Bandwidth versus throughput, over time",
+   "group": "Learn, Lesson 5: Bandwidth is not throughput",
+   "mode": "learn",
+   "lesson": 5,
+   "keep": [
+    "#lctl",
+    "#l5use << details"
+   ],
+   "open": [
+    "#l5use << details"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Size",
+     "input": "#l5s",
+     "default": 1,
+     "min": 1e-06,
+     "max": 1000000000.0,
+     "integer": false
+    },
+    {
+     "key": "unit",
+     "label": "Size unit",
+     "input": "#l5u",
+     "default": "MB",
+     "options": [
+      {
+       "value": "b",
+       "label": "bits"
+      },
+      {
+       "value": "B",
+       "label": "bytes"
+      },
+      {
+       "value": "KB",
+       "label": "KB (1,000 bytes)"
+      },
+      {
+       "value": "MB",
+       "label": "MB (10⁶ bytes)"
+      },
+      {
+       "value": "GB",
+       "label": "GB (10⁹ bytes)"
+      },
+      {
+       "value": "KiB",
+       "label": "KiB (1,024 bytes)"
+      },
+      {
+       "value": "MiB",
+       "label": "MiB (2²⁰ bytes)"
+      },
+      {
+       "value": "GiB",
+       "label": "GiB (2³⁰ bytes)"
+      }
+     ]
+    },
+    {
+     "key": "bw",
+     "label": "Bandwidth",
+     "input": "#l5bw",
+     "default": "1000000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "rtt",
+     "label": "RTT (round-trip time) in ms (milliseconds)",
+     "input": "#l5r",
+     "default": 100,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    }
+   ],
+   "hide": [
+    "#lfig > details:nth-of-type(2) > summary",
+    ".relates"
+   ]
+  },
+  {
+   "name": "throughput",
+   "title": "Throughput for every bandwidth",
+   "group": "Learn, Lesson 5: Bandwidth is not throughput",
+   "mode": "learn",
+   "lesson": 5,
+   "keep": [
+    "#lctl",
+    "#l5svg << details"
+   ],
+   "open": [
+    "#l5svg << details"
+   ],
+   "hide": [
+    "#lfig > details:nth-of-type(3) p.figtitle",
+    "#l5bar",
+    "#lfig > details:nth-of-type(3) > summary",
+    "#l5stats",
+    ".relates"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Size",
+     "input": "#l5s",
+     "default": 1,
+     "min": 1e-06,
+     "max": 1000000000.0,
+     "integer": false
+    },
+    {
+     "key": "unit",
+     "label": "Size unit",
+     "input": "#l5u",
+     "default": "MB",
+     "options": [
+      {
+       "value": "b",
+       "label": "bits"
+      },
+      {
+       "value": "B",
+       "label": "bytes"
+      },
+      {
+       "value": "KB",
+       "label": "KB (1,000 bytes)"
+      },
+      {
+       "value": "MB",
+       "label": "MB (10⁶ bytes)"
+      },
+      {
+       "value": "GB",
+       "label": "GB (10⁹ bytes)"
+      },
+      {
+       "value": "KiB",
+       "label": "KiB (1,024 bytes)"
+      },
+      {
+       "value": "MiB",
+       "label": "MiB (2²⁰ bytes)"
+      },
+      {
+       "value": "GiB",
+       "label": "GiB (2³⁰ bytes)"
+      }
+     ]
+    },
+    {
+     "key": "bw",
+     "label": "Bandwidth",
+     "input": "#l5bw",
+     "default": "1000000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "rtt",
+     "label": "RTT (round-trip time) in ms (milliseconds)",
+     "input": "#l5r",
+     "default": 100,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    }
+   ]
+  },
+  {
+   "name": "time-split",
+   "title": "Where the transfer time goes",
+   "group": "Learn, Lesson 5: Bandwidth is not throughput",
+   "mode": "learn",
+   "lesson": 5,
+   "keep": [
+    "#lctl",
+    "#l5bar << .subfig"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Size",
+     "input": "#l5s",
+     "default": 1,
+     "min": 1e-06,
+     "max": 1000000000.0,
+     "integer": false
+    },
+    {
+     "key": "unit",
+     "label": "Size unit",
+     "input": "#l5u",
+     "default": "MB",
+     "options": [
+      {
+       "value": "b",
+       "label": "bits"
+      },
+      {
+       "value": "B",
+       "label": "bytes"
+      },
+      {
+       "value": "KB",
+       "label": "KB (1,000 bytes)"
+      },
+      {
+       "value": "MB",
+       "label": "MB (10⁶ bytes)"
+      },
+      {
+       "value": "GB",
+       "label": "GB (10⁹ bytes)"
+      },
+      {
+       "value": "KiB",
+       "label": "KiB (1,024 bytes)"
+      },
+      {
+       "value": "MiB",
+       "label": "MiB (2²⁰ bytes)"
+      },
+      {
+       "value": "GiB",
+       "label": "GiB (2³⁰ bytes)"
+      }
+     ]
+    },
+    {
+     "key": "bw",
+     "label": "Bandwidth",
+     "input": "#l5bw",
+     "default": "1000000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "rtt",
+     "label": "RTT (round-trip time) in ms (milliseconds)",
+     "input": "#l5r",
+     "default": 100,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    }
+   ],
+   "open": [
+    "#l5bar << details"
+   ],
+   "hide": [
+    ".relates"
+   ]
+  },
+  {
+   "name": "path",
+   "title": "One packet from Host A to Host B",
+   "group": "Learn, Lesson 6: Across a switch and a router",
+   "mode": "learn",
+   "lesson": 6,
+   "keep": [
+    "#lctl",
+    "#l6wire << .card"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Packet size in bytes",
+     "input": "#l6s",
+     "default": 1500,
+     "min": 64,
+     "max": 65535
+    },
+    {
+     "key": "bw1",
+     "label": "Link 1 bandwidth",
+     "input": "#l6b0",
+     "default": "100000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "len1",
+     "label": "Link 1 length in km (kilometers)",
+     "input": "#l6d0",
+     "default": 0.1,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    },
+    {
+     "key": "med1",
+     "label": "Link 1 medium",
+     "input": "#l6m0",
+     "default": "copper",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "Fiber (2.0 × 10⁸ m/s)"
+      },
+      {
+       "value": "copper",
+       "label": "Copper (2.3 × 10⁸ m/s)"
+      },
+      {
+       "value": "radio",
+       "label": "Radio or vacuum (3.0 × 10⁸ m/s)"
+      }
+     ]
+    },
+    {
+     "key": "bw2",
+     "label": "Link 2 bandwidth",
+     "input": "#l6b1",
+     "default": "1000000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "len2",
+     "label": "Link 2 length in km",
+     "input": "#l6d1",
+     "default": 20,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    },
+    {
+     "key": "med2",
+     "label": "Link 2 medium",
+     "input": "#l6m1",
+     "default": "fiber",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "Fiber (2.0 × 10⁸ m/s)"
+      },
+      {
+       "value": "copper",
+       "label": "Copper (2.3 × 10⁸ m/s)"
+      },
+      {
+       "value": "radio",
+       "label": "Radio or vacuum (3.0 × 10⁸ m/s)"
+      }
+     ]
+    },
+    {
+     "key": "bw3",
+     "label": "Link 3 bandwidth",
+     "input": "#l6b2",
+     "default": "10000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "len3",
+     "label": "Link 3 length in km",
+     "input": "#l6d2",
+     "default": 500,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    },
+    {
+     "key": "med3",
+     "label": "Link 3 medium",
+     "input": "#l6m2",
+     "default": "fiber",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "Fiber (2.0 × 10⁸ m/s)"
+      },
+      {
+       "value": "copper",
+       "label": "Copper (2.3 × 10⁸ m/s)"
+      },
+      {
+       "value": "radio",
+       "label": "Radio or vacuum (3.0 × 10⁸ m/s)"
+      }
+     ]
+    },
+    {
+     "key": "qswitch",
+     "label": "Queue at the switch, up to this many ms (milliseconds)",
+     "input": "#l6qs",
+     "default": 0,
+     "min": 0,
+     "max": 10000.0,
+     "integer": false
+    },
+    {
+     "key": "qrouter",
+     "label": "Queue at the router, up to this many ms",
+     "input": "#l6qr",
+     "default": 2,
+     "min": 0,
+     "max": 10000.0,
+     "integer": false
+    }
+   ],
+   "hide": [
+    ".relates",
+    "#l6key"
+   ]
+  },
+  {
+   "name": "path-time",
+   "title": "The same packet on a time diagram (time runs down)",
+   "group": "Learn, Lesson 6: Across a switch and a router",
+   "mode": "learn",
+   "lesson": 6,
+   "keep": [
+    "#lctl",
+    "#l6st << details"
+   ],
+   "open": [
+    "#l6st << details"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Packet size in bytes",
+     "input": "#l6s",
+     "default": 1500,
+     "min": 64,
+     "max": 65535
+    },
+    {
+     "key": "bw1",
+     "label": "Link 1 bandwidth",
+     "input": "#l6b0",
+     "default": "100000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "len1",
+     "label": "Link 1 length in km (kilometers)",
+     "input": "#l6d0",
+     "default": 0.1,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    },
+    {
+     "key": "med1",
+     "label": "Link 1 medium",
+     "input": "#l6m0",
+     "default": "copper",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "Fiber (2.0 × 10⁸ m/s)"
+      },
+      {
+       "value": "copper",
+       "label": "Copper (2.3 × 10⁸ m/s)"
+      },
+      {
+       "value": "radio",
+       "label": "Radio or vacuum (3.0 × 10⁸ m/s)"
+      }
+     ]
+    },
+    {
+     "key": "bw2",
+     "label": "Link 2 bandwidth",
+     "input": "#l6b1",
+     "default": "1000000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "len2",
+     "label": "Link 2 length in km",
+     "input": "#l6d1",
+     "default": 20,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    },
+    {
+     "key": "med2",
+     "label": "Link 2 medium",
+     "input": "#l6m1",
+     "default": "fiber",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "Fiber (2.0 × 10⁸ m/s)"
+      },
+      {
+       "value": "copper",
+       "label": "Copper (2.3 × 10⁸ m/s)"
+      },
+      {
+       "value": "radio",
+       "label": "Radio or vacuum (3.0 × 10⁸ m/s)"
+      }
+     ]
+    },
+    {
+     "key": "bw3",
+     "label": "Link 3 bandwidth",
+     "input": "#l6b2",
+     "default": "10000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "len3",
+     "label": "Link 3 length in km",
+     "input": "#l6d2",
+     "default": 500,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    },
+    {
+     "key": "med3",
+     "label": "Link 3 medium",
+     "input": "#l6m2",
+     "default": "fiber",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "Fiber (2.0 × 10⁸ m/s)"
+      },
+      {
+       "value": "copper",
+       "label": "Copper (2.3 × 10⁸ m/s)"
+      },
+      {
+       "value": "radio",
+       "label": "Radio or vacuum (3.0 × 10⁸ m/s)"
+      }
+     ]
+    },
+    {
+     "key": "qswitch",
+     "label": "Queue at the switch, up to this many ms (milliseconds)",
+     "input": "#l6qs",
+     "default": 0,
+     "min": 0,
+     "max": 10000.0,
+     "integer": false
+    },
+    {
+     "key": "qrouter",
+     "label": "Queue at the router, up to this many ms",
+     "input": "#l6qr",
+     "default": 2,
+     "min": 0,
+     "max": 10000.0,
+     "integer": false
+    }
+   ],
+   "hide": [
+    "#lfig > details:nth-of-type(1) > summary",
+    ".relates"
+   ]
+  },
+  {
+   "name": "ping",
+   "title": "Ping Host B from Host A",
+   "group": "Learn, Lesson 6: Across a switch and a router",
+   "mode": "learn",
+   "lesson": 6,
+   "keep": [
+    "#lctl",
+    "#l6ping << details"
+   ],
+   "open": [
+    "#l6ping << details"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Packet size in bytes",
+     "input": "#l6s",
+     "default": 1500,
+     "min": 64,
+     "max": 65535
+    },
+    {
+     "key": "bw1",
+     "label": "Link 1 bandwidth",
+     "input": "#l6b0",
+     "default": "100000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "len1",
+     "label": "Link 1 length in km (kilometers)",
+     "input": "#l6d0",
+     "default": 0.1,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    },
+    {
+     "key": "med1",
+     "label": "Link 1 medium",
+     "input": "#l6m0",
+     "default": "copper",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "Fiber (2.0 × 10⁸ m/s)"
+      },
+      {
+       "value": "copper",
+       "label": "Copper (2.3 × 10⁸ m/s)"
+      },
+      {
+       "value": "radio",
+       "label": "Radio or vacuum (3.0 × 10⁸ m/s)"
+      }
+     ]
+    },
+    {
+     "key": "bw2",
+     "label": "Link 2 bandwidth",
+     "input": "#l6b1",
+     "default": "1000000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "len2",
+     "label": "Link 2 length in km",
+     "input": "#l6d1",
+     "default": 20,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    },
+    {
+     "key": "med2",
+     "label": "Link 2 medium",
+     "input": "#l6m1",
+     "default": "fiber",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "Fiber (2.0 × 10⁸ m/s)"
+      },
+      {
+       "value": "copper",
+       "label": "Copper (2.3 × 10⁸ m/s)"
+      },
+      {
+       "value": "radio",
+       "label": "Radio or vacuum (3.0 × 10⁸ m/s)"
+      }
+     ]
+    },
+    {
+     "key": "bw3",
+     "label": "Link 3 bandwidth",
+     "input": "#l6b2",
+     "default": "10000000",
+     "options": [
+      {
+       "value": "1000",
+       "label": "1 kbps"
+      },
+      {
+       "value": "56000",
+       "label": "56 kbps"
+      },
+      {
+       "value": "1000000",
+       "label": "1 Mbps"
+      },
+      {
+       "value": "10000000",
+       "label": "10 Mbps"
+      },
+      {
+       "value": "45000000",
+       "label": "45 Mbps"
+      },
+      {
+       "value": "100000000",
+       "label": "100 Mbps"
+      },
+      {
+       "value": "1000000000",
+       "label": "1 Gbps"
+      },
+      {
+       "value": "10000000000",
+       "label": "10 Gbps"
+      },
+      {
+       "value": "100000000000",
+       "label": "100 Gbps"
+      }
+     ]
+    },
+    {
+     "key": "len3",
+     "label": "Link 3 length in km",
+     "input": "#l6d2",
+     "default": 500,
+     "min": 0,
+     "max": 1000000.0,
+     "integer": false
+    },
+    {
+     "key": "med3",
+     "label": "Link 3 medium",
+     "input": "#l6m2",
+     "default": "fiber",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "Fiber (2.0 × 10⁸ m/s)"
+      },
+      {
+       "value": "copper",
+       "label": "Copper (2.3 × 10⁸ m/s)"
+      },
+      {
+       "value": "radio",
+       "label": "Radio or vacuum (3.0 × 10⁸ m/s)"
+      }
+     ]
+    },
+    {
+     "key": "qswitch",
+     "label": "Queue at the switch, up to this many ms (milliseconds)",
+     "input": "#l6qs",
+     "default": 0,
+     "min": 0,
+     "max": 10000.0,
+     "integer": false
+    },
+    {
+     "key": "qrouter",
+     "label": "Queue at the router, up to this many ms",
+     "input": "#l6qr",
+     "default": 2,
+     "min": 0,
+     "max": 10000.0,
+     "integer": false
+    }
+   ],
+   "hide": [
+    "#lfig > details:nth-of-type(3) > summary",
+    ".relates"
+   ]
+  },
+  {
+   "name": "calc-wire",
+   "title": "The message on the link, over time",
+   "group": "Calculator: one link",
+   "mode": "calc",
+   "keep": [
+    "#c_size << .card",
+    "#c_wire << .card"
+   ],
+   "hide": [
+    "#c_one > .card:first-child > h2",
+    "#c_one > .card:first-child > h2 + p",
+    "#c_one > .card:first-child > details",
+    ".relates"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Message size",
+     "default": 1500,
+     "min": 0,
+     "max": 1000000000000000.0
+    },
+    {
+     "key": "unit",
+     "label": "Size unit",
+     "default": "B",
+     "options": [
+      {
+       "value": "b",
+       "label": "bits"
+      },
+      {
+       "value": "B",
+       "label": "bytes"
+      },
+      {
+       "value": "KB",
+       "label": "KB (kilobytes, 1,000 bytes)"
+      },
+      {
+       "value": "MB",
+       "label": "MB (megabytes, 10^6 bytes)"
+      },
+      {
+       "value": "GB",
+       "label": "GB (gigabytes, 10^9 bytes)"
+      },
+      {
+       "value": "KiB",
+       "label": "KiB (kibibytes, 1,024 bytes)"
+      },
+      {
+       "value": "MiB",
+       "label": "MiB (mebibytes, 2^20 bytes)"
+      },
+      {
+       "value": "GiB",
+       "label": "GiB (gibibytes, 2^30 bytes)"
+      }
+     ]
+    },
+    {
+     "key": "bw",
+     "label": "Bandwidth in bps (bits per second)",
+     "default": 100000000,
+     "min": 1e-09,
+     "max": 1000000000000000.0
+    },
+    {
+     "key": "dist",
+     "label": "Distance in meters",
+     "default": 1000000,
+     "min": 0,
+     "max": 1000000000000.0
+    },
+    {
+     "key": "medium",
+     "label": "Medium",
+     "default": "fiber",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "fiber"
+      },
+      {
+       "value": "copper",
+       "label": "copper cable"
+      },
+      {
+       "value": "radio",
+       "label": "radio or vacuum"
+      }
+     ]
+    },
+    {
+     "key": "q",
+     "label": "Queuing delay in ms (milliseconds)",
+     "default": 0,
+     "min": 0,
+     "max": 1000000000.0
+    },
+    {
+     "key": "rtt",
+     "label": "RTT (round-trip time) in ms; blank for twice the propagation delay",
+     "default": "",
+     "min": 0,
+     "max": 1000000000.0
+    }
+   ]
+  },
+  {
+   "name": "calc-time",
+   "title": "The same message on a time diagram (time runs down)",
+   "group": "Calculator: one link",
+   "mode": "calc",
+   "keep": [
+    "#c_size << .card",
+    "#c_st << details"
+   ],
+   "open": [
+    "#c_st << details"
+   ],
+   "hide": [
+    "#c_one > .card:first-child > h2",
+    "#c_one > .card:first-child > h2 + p",
+    "#c_one > .card:first-child > details",
+    "#c_one > details:nth-of-type(1) > summary",
+    "#c_key",
+    ".relates"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Message size",
+     "default": 1500,
+     "min": 0,
+     "max": 1000000000000000.0
+    },
+    {
+     "key": "unit",
+     "label": "Size unit",
+     "default": "B",
+     "options": [
+      {
+       "value": "b",
+       "label": "bits"
+      },
+      {
+       "value": "B",
+       "label": "bytes"
+      },
+      {
+       "value": "KB",
+       "label": "KB (kilobytes, 1,000 bytes)"
+      },
+      {
+       "value": "MB",
+       "label": "MB (megabytes, 10^6 bytes)"
+      },
+      {
+       "value": "GB",
+       "label": "GB (gigabytes, 10^9 bytes)"
+      },
+      {
+       "value": "KiB",
+       "label": "KiB (kibibytes, 1,024 bytes)"
+      },
+      {
+       "value": "MiB",
+       "label": "MiB (mebibytes, 2^20 bytes)"
+      },
+      {
+       "value": "GiB",
+       "label": "GiB (gibibytes, 2^30 bytes)"
+      }
+     ]
+    },
+    {
+     "key": "bw",
+     "label": "Bandwidth in bps (bits per second)",
+     "default": 100000000,
+     "min": 1e-09,
+     "max": 1000000000000000.0
+    },
+    {
+     "key": "dist",
+     "label": "Distance in meters",
+     "default": 1000000,
+     "min": 0,
+     "max": 1000000000000.0
+    },
+    {
+     "key": "medium",
+     "label": "Medium",
+     "default": "fiber",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "fiber"
+      },
+      {
+       "value": "copper",
+       "label": "copper cable"
+      },
+      {
+       "value": "radio",
+       "label": "radio or vacuum"
+      }
+     ]
+    },
+    {
+     "key": "q",
+     "label": "Queuing delay in ms (milliseconds)",
+     "default": 0,
+     "min": 0,
+     "max": 1000000000.0
+    },
+    {
+     "key": "rtt",
+     "label": "RTT (round-trip time) in ms; blank for twice the propagation delay",
+     "default": "",
+     "min": 0,
+     "max": 1000000000.0
+    }
+   ]
+  },
+  {
+   "name": "calc-latency",
+   "title": "Where the latency comes from",
+   "group": "Calculator: one link",
+   "mode": "calc",
+   "keep": [
+    "#c_size << .card",
+    "#c_bar << details"
+   ],
+   "open": [
+    "#c_bar << details"
+   ],
+   "hide": [
+    "#c_one > .card:first-child > h2",
+    "#c_one > .card:first-child > h2 + p",
+    "#c_one > .card:first-child > details",
+    "#c_one > details:nth-of-type(2) > summary",
+    ".relates"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Message size",
+     "default": 1500,
+     "min": 0,
+     "max": 1000000000000000.0
+    },
+    {
+     "key": "unit",
+     "label": "Size unit",
+     "default": "B",
+     "options": [
+      {
+       "value": "b",
+       "label": "bits"
+      },
+      {
+       "value": "B",
+       "label": "bytes"
+      },
+      {
+       "value": "KB",
+       "label": "KB (kilobytes, 1,000 bytes)"
+      },
+      {
+       "value": "MB",
+       "label": "MB (megabytes, 10^6 bytes)"
+      },
+      {
+       "value": "GB",
+       "label": "GB (gigabytes, 10^9 bytes)"
+      },
+      {
+       "value": "KiB",
+       "label": "KiB (kibibytes, 1,024 bytes)"
+      },
+      {
+       "value": "MiB",
+       "label": "MiB (mebibytes, 2^20 bytes)"
+      },
+      {
+       "value": "GiB",
+       "label": "GiB (gibibytes, 2^30 bytes)"
+      }
+     ]
+    },
+    {
+     "key": "bw",
+     "label": "Bandwidth in bps (bits per second)",
+     "default": 100000000,
+     "min": 1e-09,
+     "max": 1000000000000000.0
+    },
+    {
+     "key": "dist",
+     "label": "Distance in meters",
+     "default": 1000000,
+     "min": 0,
+     "max": 1000000000000.0
+    },
+    {
+     "key": "medium",
+     "label": "Medium",
+     "default": "fiber",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "fiber"
+      },
+      {
+       "value": "copper",
+       "label": "copper cable"
+      },
+      {
+       "value": "radio",
+       "label": "radio or vacuum"
+      }
+     ]
+    },
+    {
+     "key": "q",
+     "label": "Queuing delay in ms (milliseconds)",
+     "default": 0,
+     "min": 0,
+     "max": 1000000000.0
+    },
+    {
+     "key": "rtt",
+     "label": "RTT (round-trip time) in ms; blank for twice the propagation delay",
+     "default": "",
+     "min": 0,
+     "max": 1000000000.0
+    }
+   ]
+  },
+  {
+   "name": "calc-pipe",
+   "title": "The link as a pipe",
+   "group": "Calculator: one link",
+   "mode": "calc",
+   "keep": [
+    "#c_size << .card",
+    "#c_pipe << details"
+   ],
+   "open": [
+    "#c_pipe << details"
+   ],
+   "hide": [
+    "#c_one > .card:first-child > h2",
+    "#c_one > .card:first-child > h2 + p",
+    "#c_one > .card:first-child > details",
+    "#c_one > details:nth-of-type(3) > summary",
+    "#c_key",
+    ".relates"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Message size",
+     "default": 1500,
+     "min": 0,
+     "max": 1000000000000000.0
+    },
+    {
+     "key": "unit",
+     "label": "Size unit",
+     "default": "B",
+     "options": [
+      {
+       "value": "b",
+       "label": "bits"
+      },
+      {
+       "value": "B",
+       "label": "bytes"
+      },
+      {
+       "value": "KB",
+       "label": "KB (kilobytes, 1,000 bytes)"
+      },
+      {
+       "value": "MB",
+       "label": "MB (megabytes, 10^6 bytes)"
+      },
+      {
+       "value": "GB",
+       "label": "GB (gigabytes, 10^9 bytes)"
+      },
+      {
+       "value": "KiB",
+       "label": "KiB (kibibytes, 1,024 bytes)"
+      },
+      {
+       "value": "MiB",
+       "label": "MiB (mebibytes, 2^20 bytes)"
+      },
+      {
+       "value": "GiB",
+       "label": "GiB (gibibytes, 2^30 bytes)"
+      }
+     ]
+    },
+    {
+     "key": "bw",
+     "label": "Bandwidth in bps (bits per second)",
+     "default": 100000000,
+     "min": 1e-09,
+     "max": 1000000000000000.0
+    },
+    {
+     "key": "dist",
+     "label": "Distance in meters",
+     "default": 1000000,
+     "min": 0,
+     "max": 1000000000000.0
+    },
+    {
+     "key": "medium",
+     "label": "Medium",
+     "default": "fiber",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "fiber"
+      },
+      {
+       "value": "copper",
+       "label": "copper cable"
+      },
+      {
+       "value": "radio",
+       "label": "radio or vacuum"
+      }
+     ]
+    },
+    {
+     "key": "q",
+     "label": "Queuing delay in ms (milliseconds)",
+     "default": 0,
+     "min": 0,
+     "max": 1000000000.0
+    },
+    {
+     "key": "rtt",
+     "label": "RTT (round-trip time) in ms; blank for twice the propagation delay",
+     "default": "",
+     "min": 0,
+     "max": 1000000000.0
+    }
+   ]
+  },
+  {
+   "name": "calc-throughput",
+   "title": "Bandwidth versus throughput for this transfer",
+   "group": "Calculator: one link",
+   "mode": "calc",
+   "keep": [
+    "#c_size << .card",
+    "#c_use << details"
+   ],
+   "open": [
+    "#c_use << details"
+   ],
+   "hide": [
+    "#c_one > .card:first-child > h2",
+    "#c_one > .card:first-child > h2 + p",
+    "#c_one > .card:first-child > details",
+    "#c_one > details:nth-of-type(4) > summary",
+    "#c_key",
+    ".relates"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Message size",
+     "default": 1500,
+     "min": 0,
+     "max": 1000000000000000.0
+    },
+    {
+     "key": "unit",
+     "label": "Size unit",
+     "default": "B",
+     "options": [
+      {
+       "value": "b",
+       "label": "bits"
+      },
+      {
+       "value": "B",
+       "label": "bytes"
+      },
+      {
+       "value": "KB",
+       "label": "KB (kilobytes, 1,000 bytes)"
+      },
+      {
+       "value": "MB",
+       "label": "MB (megabytes, 10^6 bytes)"
+      },
+      {
+       "value": "GB",
+       "label": "GB (gigabytes, 10^9 bytes)"
+      },
+      {
+       "value": "KiB",
+       "label": "KiB (kibibytes, 1,024 bytes)"
+      },
+      {
+       "value": "MiB",
+       "label": "MiB (mebibytes, 2^20 bytes)"
+      },
+      {
+       "value": "GiB",
+       "label": "GiB (gibibytes, 2^30 bytes)"
+      }
+     ]
+    },
+    {
+     "key": "bw",
+     "label": "Bandwidth in bps (bits per second)",
+     "default": 100000000,
+     "min": 1e-09,
+     "max": 1000000000000000.0
+    },
+    {
+     "key": "dist",
+     "label": "Distance in meters",
+     "default": 1000000,
+     "min": 0,
+     "max": 1000000000000.0
+    },
+    {
+     "key": "medium",
+     "label": "Medium",
+     "default": "fiber",
+     "options": [
+      {
+       "value": "fiber",
+       "label": "fiber"
+      },
+      {
+       "value": "copper",
+       "label": "copper cable"
+      },
+      {
+       "value": "radio",
+       "label": "radio or vacuum"
+      }
+     ]
+    },
+    {
+     "key": "q",
+     "label": "Queuing delay in ms (milliseconds)",
+     "default": 0,
+     "min": 0,
+     "max": 1000000000.0
+    },
+    {
+     "key": "rtt",
+     "label": "RTT (round-trip time) in ms; blank for twice the propagation delay",
+     "default": "",
+     "min": 0,
+     "max": 1000000000.0
+    }
+   ]
+  },
+  {
+   "name": "calc-path",
+   "title": "One packet across the path",
+   "group": "Calculator: a path of links",
+   "mode": "calc",
+   "click": [
+    "#c_seg2"
+   ],
+   "keep": [
+    "#p_size << .card",
+    "#p_wire << .card"
+   ],
+   "hide": [
+    "#c_path > .card:first-child > h2",
+    "#c_path > .card:first-child > h2 + p",
+    "#c_path > .card:first-child > details",
+    ".relates",
+    "#p_key"
+   ],
+   "params": [
+    {
+     "key": "psize",
+     "label": "Packet size in bytes",
+     "input": "#p_size",
+     "default": 1500,
+     "min": 1,
+     "max": 65535
+    },
+    {
+     "key": "packets",
+     "label": "Packets in the message",
+     "input": "#p_n",
+     "default": 1,
+     "min": 1,
+     "max": 100000
+    }
+   ]
+  },
+  {
+   "name": "calc-path-time",
+   "title": "The same packet on a time diagram (time runs down)",
+   "group": "Calculator: a path of links",
+   "mode": "calc",
+   "click": [
+    "#c_seg2"
+   ],
+   "keep": [
+    "#p_size << .card",
+    "#p_st << details"
+   ],
+   "open": [
+    "#p_st << details"
+   ],
+   "hide": [
+    "#c_path > .card:first-child > h2",
+    "#c_path > .card:first-child > h2 + p",
+    "#c_path > .card:first-child > details",
+    "#c_path > details:nth-of-type(1) > summary",
+    "#p_key",
+    ".relates"
+   ],
+   "params": [
+    {
+     "key": "psize",
+     "label": "Packet size in bytes",
+     "input": "#p_size",
+     "default": 1500,
+     "min": 1,
+     "max": 65535
+    },
+    {
+     "key": "packets",
+     "label": "Packets in the message",
+     "input": "#p_n",
+     "default": 1,
+     "min": 1,
+     "max": 100000
+    }
+   ]
+  }
+ ]
+}

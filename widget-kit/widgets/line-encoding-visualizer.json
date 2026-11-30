@@ -1,0 +1,1077 @@
+{
+ "app": "Line Encoding Visualizer",
+ "published": "https://asammoud-rh.github.io/Communication_Networks/Visualizers/Line_Encoding_Visualizer/line-encoding-visualizer.html",
+ "width": 960,
+ "widgets": [
+  {
+   "name": "nrzl",
+   "title": "The NRZ-L signal and what the receiver reads",
+   "group": "Learn, Lesson 1: Bits become a signal (NRZ-L: Non-Return to Zero, Level)",
+   "mode": "learn",
+   "lesson": 1,
+   "params": [
+    {
+     "key": "bits",
+     "label": "Bits (0s and 1s), up to 16",
+     "input": "#l1bits",
+     "default": "01001100011",
+     "pattern": "[01]{1,16}",
+     "example": "1010"
+    },
+    {
+     "key": "levels",
+     "label": "NRZ-L levels",
+     "click": "input[name=l1conv][value=\"{v}\"]",
+     "check": "input[name=l1conv][value=\"{v}\"]:checked",
+     "default": "1",
+     "options": [
+      {
+       "value": "1",
+       "label": "0 is high, 1 is low"
+      },
+      {
+       "value": "0",
+       "label": "1 is high, 0 is low"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lost-clock",
+   "title": "A long run: the receiver loses its clock",
+   "group": "Learn, Lesson 2: Long runs, DC (direct current) and baseline wander",
+   "mode": "learn",
+   "lesson": 2,
+   "params": [
+    {
+     "key": "bits",
+     "label": "Bits (0s and 1s), up to 24",
+     "input": "#l2bits",
+     "default": "0100000000000010",
+     "pattern": "[01]{1,24}",
+     "example": "1010"
+    },
+    {
+     "key": "drift",
+     "label": "Receiver's clock error in percent (-12 to 12)",
+     "input": "#l2drift",
+     "default": 8,
+     "min": -12,
+     "max": 12
+    }
+   ]
+  },
+  {
+   "name": "baseline-wander",
+   "title": "A long run through a transformer: baseline wander",
+   "group": "Learn, Lesson 2: Long runs, DC (direct current) and baseline wander",
+   "mode": "learn",
+   "lesson": 2,
+   "click": [
+    "#l2view [data-v=\"wander\"]"
+   ],
+   "params": [
+    {
+     "key": "bits",
+     "label": "Bits (0s and 1s), up to 24",
+     "input": "#l2bits",
+     "default": "0100000000000010",
+     "pattern": "[01]{1,24}",
+     "example": "1010"
+    },
+    {
+     "key": "code",
+     "label": "Send it as",
+     "click": "#l2code [data-v=\"{v}\"]",
+     "check": "#l2code [data-v=\"{v}\"][aria-pressed=true]",
+     "default": "nrzl",
+     "options": [
+      {
+       "value": "nrzl",
+       "label": "NRZ-L"
+      },
+      {
+       "value": "uni",
+       "label": "On-off"
+      },
+      {
+       "value": "manch",
+       "label": "Manchester"
+      },
+      {
+       "value": "ami",
+       "label": "Bipolar-AMI (Alternate Mark Inversion)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "nrzi",
+   "title": "NRZ-L (Non-Return to Zero, Level) and NRZI (Non-Return to Zero, Inverted) for the same bits",
+   "group": "Learn, Lesson 3: Differential encoding: NRZI (Non-Return to Zero, Invert on ones)",
+   "mode": "learn",
+   "lesson": 3,
+   "params": [
+    {
+     "key": "bits",
+     "label": "Bits (0s and 1s), up to 16",
+     "input": "#l3bits",
+     "default": "01001100011",
+     "pattern": "[01]{1,16}",
+     "example": "1010"
+    }
+   ]
+  },
+  {
+   "name": "ami",
+   "title": "Three-level signals",
+   "group": "Learn, Lesson 4: Three levels: AMI and Pseudoternary",
+   "mode": "learn",
+   "lesson": 4,
+   "params": [
+    {
+     "key": "bits",
+     "label": "Bits (0s and 1s), up to 16",
+     "input": "#l4bits",
+     "default": "01001100011",
+     "pattern": "[01]{1,16}",
+     "example": "1010"
+    },
+    {
+     "key": "pseudo",
+     "label": "Show Pseudoternary",
+     "input": "#l4ps",
+     "default": "1",
+     "options": [
+      {
+       "value": "1",
+       "label": "yes"
+      },
+      {
+       "value": "0",
+       "label": "no"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "scrambling",
+   "title": "AMI (Alternate Mark Inversion) and its scrambled version",
+   "group": "Learn, Lesson 5: Scrambling: B8ZS (Bipolar with 8-Zeros Substitution) and HDB3 (High-Density Bipolar 3-zeros)",
+   "mode": "learn",
+   "lesson": 5,
+   "params": [
+    {
+     "key": "code",
+     "label": "Code",
+     "click": "#l5code [data-v=\"{v}\"]",
+     "check": "#l5code [data-v=\"{v}\"][aria-pressed=true]",
+     "default": "b8zs",
+     "options": [
+      {
+       "value": "b8zs",
+       "label": "B8ZS"
+      },
+      {
+       "value": "hdb3",
+       "label": "HDB3"
+      }
+     ]
+    },
+    {
+     "key": "bits",
+     "label": "Bits (0s and 1s), up to 24",
+     "input": "#l5bits",
+     "default": "1100000000110000010",
+     "pattern": "[01]{1,24}",
+     "example": "1010"
+    },
+    {
+     "key": "odd",
+     "label": "HDB3: pulses since the last substitution, before these bits",
+     "click": "input[name=l5odd][value=\"{v}\"]",
+     "check": "input[name=l5odd][value=\"{v}\"]:checked",
+     "default": "1",
+     "options": [
+      {
+       "value": "1",
+       "label": "odd before these bits"
+      },
+      {
+       "value": "0",
+       "label": "even before these bits"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "manchester",
+   "title": "Biphase codes against the clock",
+   "group": "Learn, Lesson 6: Manchester and Differential Manchester",
+   "mode": "learn",
+   "lesson": 6,
+   "params": [
+    {
+     "key": "bits",
+     "label": "Bits (0s and 1s), up to 16",
+     "input": "#l6bits",
+     "default": "01001100011",
+     "pattern": "[01]{1,16}",
+     "example": "1010"
+    },
+    {
+     "key": "compare",
+     "label": "Compare with",
+     "click": "#l6cmp [data-v=\"{v}\"]",
+     "check": "#l6cmp [data-v=\"{v}\"][aria-pressed=true]",
+     "default": "none",
+     "options": [
+      {
+       "value": "none",
+       "label": "Nothing"
+      },
+      {
+       "value": "rz",
+       "label": "RZ (Return to Zero)"
+      }
+     ]
+    },
+    {
+     "key": "conv",
+     "label": "Manchester convention",
+     "click": "input[name=l6conv][value=\"{v}\"]",
+     "check": "input[name=l6conv][value=\"{v}\"]:checked",
+     "default": "1",
+     "options": [
+      {
+       "value": "1",
+       "label": "1 = low-to-high"
+      },
+      {
+       "value": "0",
+       "label": "0 = low-to-high"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "block-code",
+   "title": "Data through 4B/5B (four data bits sent as five), then NRZI (Non-Return to Zero, Inverted)",
+   "group": "Learn, Lesson 7: Block codes: 4B/5B (4 bits sent as 5) with NRZI",
+   "mode": "learn",
+   "lesson": 7,
+   "params": [
+    {
+     "key": "line",
+     "label": "Then sent as",
+     "click": "#l7how [data-v=\"{v}\"]",
+     "check": "#l7how [data-v=\"{v}\"][aria-pressed=true]",
+     "default": "nrzi",
+     "options": [
+      {
+       "value": "nrzi",
+       "label": "NRZI (fiber)"
+      },
+      {
+       "value": "mlt3",
+       "label": "MLT-3 (Multi-Level Transmit, 3 levels; copper)"
+      }
+     ]
+    },
+    {
+     "key": "bits",
+     "label": "Data bits (0s and 1s): 4, 8, 12, or 16 bits",
+     "input": "#l7bits",
+     "default": "0000000011110001",
+     "pattern": "([01]{4}){1,4}",
+     "example": "10101100"
+    }
+   ]
+  },
+  {
+   "name": "step-by-step",
+   "title": "Any code, one step at a time",
+   "group": "Learn, Lesson 8: How each code works",
+   "mode": "learn",
+   "lesson": 8,
+   "params": [
+    {
+     "key": "code",
+     "label": "Code",
+     "input": "#l8code",
+     "default": "nrzl",
+     "options": [
+      {
+       "value": "nrzl",
+       "label": "NRZ-L (Non-Return to Zero, Level)"
+      },
+      {
+       "value": "nrzi",
+       "label": "NRZI (Non-Return to Zero, Invert on ones)"
+      },
+      {
+       "value": "rz",
+       "label": "RZ (Return to Zero), polar"
+      },
+      {
+       "value": "ami",
+       "label": "Bipolar-AMI (Alternate Mark Inversion)"
+      },
+      {
+       "value": "pseudo",
+       "label": "Pseudoternary"
+      },
+      {
+       "value": "b8zs",
+       "label": "B8ZS (Bipolar with 8-Zeros Substitution)"
+      },
+      {
+       "value": "hdb3",
+       "label": "HDB3 (High-Density Bipolar 3-zeros)"
+      },
+      {
+       "value": "manch",
+       "label": "Manchester"
+      },
+      {
+       "value": "diffman",
+       "label": "Differential Manchester"
+      },
+      {
+       "value": "mlt3",
+       "label": "MLT-3 (Multi-Level Transmit, 3 levels)"
+      },
+      {
+       "value": "fourb",
+       "label": "4B/5B (4 bits sent as 5) with NRZI"
+      },
+      {
+       "value": "twob1q",
+       "label": "2B1Q (2 Binary, 1 Quaternary)"
+      }
+     ]
+    },
+    {
+     "key": "bits",
+     "label": "Bits (0s and 1s), up to 20; without it, each code shows its own example",
+     "input": "#l8bits",
+     "default": "01001100011",
+     "pattern": "[01]{1,20}",
+     "example": "1100"
+    }
+   ]
+  },
+  {
+   "name": "all-codes",
+   "title": "The same bits in every code",
+   "group": "Learn, Lesson 9: Every code side by side",
+   "mode": "learn",
+   "lesson": 9,
+   "params": [
+    {
+     "key": "group",
+     "label": "Show",
+     "click": "#l9grp [data-v=\"{v}\"]",
+     "check": "#l9grp [data-v=\"{v}\"][aria-pressed=true]",
+     "default": "all",
+     "options": [
+      {
+       "value": "all",
+       "label": "All"
+      },
+      {
+       "value": "diff",
+       "label": "Differential"
+      },
+      {
+       "value": "two",
+       "label": "Two levels"
+      },
+      {
+       "value": "three",
+       "label": "Three levels"
+      },
+      {
+       "value": "every",
+       "label": "Change in every bit"
+      },
+      {
+       "value": "bip",
+       "label": "Bipolar family"
+      }
+     ]
+    },
+    {
+     "key": "bits",
+     "label": "Bits (0s and 1s), up to 16",
+     "input": "#l9bits",
+     "default": "10110000000010",
+     "pattern": "[01]{1,16}",
+     "example": "1010"
+    }
+   ]
+  },
+  {
+   "name": "two-codes",
+   "title": "Two codes, the same bits",
+   "group": "Learn, Lesson 10: Every code at a glance",
+   "mode": "learn",
+   "lesson": 10,
+   "params": [
+    {
+     "key": "filter",
+     "label": "Show",
+     "click": "#l10f [data-v=\"{v}\"]",
+     "check": "#l10f [data-v=\"{v}\"][aria-pressed=true]",
+     "default": "all",
+     "options": [
+      {
+       "value": "all",
+       "label": "All"
+      },
+      {
+       "value": "diff",
+       "label": "Differential"
+      },
+      {
+       "value": "bip",
+       "label": "Bipolar family"
+      },
+      {
+       "value": "every",
+       "label": "Change in every bit"
+      },
+      {
+       "value": "more",
+       "label": "More than two levels"
+      }
+     ]
+    },
+    {
+     "key": "a",
+     "label": "First code",
+     "input": "#l10a",
+     "default": "nrzl",
+     "options": [
+      {
+       "value": "nrzl",
+       "label": "NRZ-L (Non-Return to Zero, Level)"
+      },
+      {
+       "value": "nrzi",
+       "label": "NRZI (Non-Return to Zero, Invert on ones)"
+      },
+      {
+       "value": "rz",
+       "label": "RZ (Return to Zero), polar"
+      },
+      {
+       "value": "ami",
+       "label": "Bipolar-AMI (Alternate Mark Inversion)"
+      },
+      {
+       "value": "pseudo",
+       "label": "Pseudoternary"
+      },
+      {
+       "value": "b8zs",
+       "label": "B8ZS (Bipolar with 8-Zeros Substitution)"
+      },
+      {
+       "value": "hdb3",
+       "label": "HDB3 (High-Density Bipolar 3-zeros)"
+      },
+      {
+       "value": "manch",
+       "label": "Manchester"
+      },
+      {
+       "value": "diffman",
+       "label": "Differential Manchester"
+      },
+      {
+       "value": "mlt3",
+       "label": "MLT-3 (Multi-Level Transmit, 3 levels)"
+      },
+      {
+       "value": "twob1q",
+       "label": "2B1Q (2 Binary, 1 Quaternary)"
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "label": "Second code",
+     "input": "#l10b",
+     "default": "nrzi",
+     "options": [
+      {
+       "value": "nrzl",
+       "label": "NRZ-L (Non-Return to Zero, Level)"
+      },
+      {
+       "value": "nrzi",
+       "label": "NRZI (Non-Return to Zero, Invert on ones)"
+      },
+      {
+       "value": "rz",
+       "label": "RZ (Return to Zero), polar"
+      },
+      {
+       "value": "ami",
+       "label": "Bipolar-AMI (Alternate Mark Inversion)"
+      },
+      {
+       "value": "pseudo",
+       "label": "Pseudoternary"
+      },
+      {
+       "value": "b8zs",
+       "label": "B8ZS (Bipolar with 8-Zeros Substitution)"
+      },
+      {
+       "value": "hdb3",
+       "label": "HDB3 (High-Density Bipolar 3-zeros)"
+      },
+      {
+       "value": "manch",
+       "label": "Manchester"
+      },
+      {
+       "value": "diffman",
+       "label": "Differential Manchester"
+      },
+      {
+       "value": "mlt3",
+       "label": "MLT-3 (Multi-Level Transmit, 3 levels)"
+      },
+      {
+       "value": "twob1q",
+       "label": "2B1Q (2 Binary, 1 Quaternary)"
+      }
+     ]
+    }
+   ],
+   "keep": [
+    "#l10svg << .card"
+   ]
+  },
+  {
+   "name": "code-cards",
+   "title": "Every code at a glance: one card per code",
+   "group": "Learn, Lesson 10: Every code at a glance",
+   "mode": "learn",
+   "lesson": 10,
+   "width": 1280,
+   "keep": [
+    "#l10cards << .card"
+   ],
+   "params": [
+    {
+     "key": "filter",
+     "label": "Show",
+     "click": "#l10f [data-v=\"{v}\"]",
+     "check": "#l10f [data-v=\"{v}\"][aria-pressed=true]",
+     "default": "all",
+     "options": [
+      {
+       "value": "all",
+       "label": "All"
+      },
+      {
+       "value": "diff",
+       "label": "Differential"
+      },
+      {
+       "value": "bip",
+       "label": "Bipolar family"
+      },
+      {
+       "value": "every",
+       "label": "Change in every bit"
+      },
+      {
+       "value": "more",
+       "label": "More than two levels"
+      }
+     ]
+    },
+    {
+     "key": "a",
+     "label": "First code (shown first)",
+     "input": "#l10a",
+     "default": "nrzl",
+     "options": [
+      {
+       "value": "nrzl",
+       "label": "NRZ-L (Non-Return to Zero, Level)"
+      },
+      {
+       "value": "nrzi",
+       "label": "NRZI (Non-Return to Zero, Invert on ones)"
+      },
+      {
+       "value": "rz",
+       "label": "RZ (Return to Zero), polar"
+      },
+      {
+       "value": "ami",
+       "label": "Bipolar-AMI (Alternate Mark Inversion)"
+      },
+      {
+       "value": "pseudo",
+       "label": "Pseudoternary"
+      },
+      {
+       "value": "b8zs",
+       "label": "B8ZS (Bipolar with 8-Zeros Substitution)"
+      },
+      {
+       "value": "hdb3",
+       "label": "HDB3 (High-Density Bipolar 3-zeros)"
+      },
+      {
+       "value": "manch",
+       "label": "Manchester"
+      },
+      {
+       "value": "diffman",
+       "label": "Differential Manchester"
+      },
+      {
+       "value": "mlt3",
+       "label": "MLT-3 (Multi-Level Transmit, 3 levels)"
+      },
+      {
+       "value": "twob1q",
+       "label": "2B1Q (2 Binary, 1 Quaternary)"
+      }
+     ]
+    },
+    {
+     "key": "b",
+     "label": "Second code (shown second)",
+     "input": "#l10b",
+     "default": "nrzi",
+     "options": [
+      {
+       "value": "nrzl",
+       "label": "NRZ-L (Non-Return to Zero, Level)"
+      },
+      {
+       "value": "nrzi",
+       "label": "NRZI (Non-Return to Zero, Invert on ones)"
+      },
+      {
+       "value": "rz",
+       "label": "RZ (Return to Zero), polar"
+      },
+      {
+       "value": "ami",
+       "label": "Bipolar-AMI (Alternate Mark Inversion)"
+      },
+      {
+       "value": "pseudo",
+       "label": "Pseudoternary"
+      },
+      {
+       "value": "b8zs",
+       "label": "B8ZS (Bipolar with 8-Zeros Substitution)"
+      },
+      {
+       "value": "hdb3",
+       "label": "HDB3 (High-Density Bipolar 3-zeros)"
+      },
+      {
+       "value": "manch",
+       "label": "Manchester"
+      },
+      {
+       "value": "diffman",
+       "label": "Differential Manchester"
+      },
+      {
+       "value": "mlt3",
+       "label": "MLT-3 (Multi-Level Transmit, 3 levels)"
+      },
+      {
+       "value": "twob1q",
+       "label": "2B1Q (2 Binary, 1 Quaternary)"
+      }
+     ]
+    }
+   ],
+   "hide": [
+    ".relate"
+   ]
+  },
+  {
+   "name": "rates",
+   "title": "Bit rate and baud rate: counting signal elements",
+   "group": "Key ideas: Rates",
+   "mode": "learn",
+   "lesson": 11,
+   "click": [
+    "#kitopic [data-v=\"rates\"]"
+   ],
+   "params": [
+    {
+     "key": "code",
+     "label": "Code",
+     "click": "#kiview [data-v=\"{v}\"]",
+     "check": "#kiview [data-v=\"{v}\"][aria-pressed=true]",
+     "default": "nrzl",
+     "options": [
+      {
+       "value": "nrzl",
+       "label": "NRZ-L"
+      },
+      {
+       "value": "manch",
+       "label": "Manchester"
+      },
+      {
+       "value": "fourb",
+       "label": "4B/5B"
+      },
+      {
+       "value": "twob1q",
+       "label": "2B1Q (2 binary, 1 quaternary)"
+      }
+     ]
+    },
+    {
+     "key": "rate",
+     "label": "Bit rate in Mbps (megabits per second)",
+     "input": "#kirate",
+     "default": 10,
+     "min": 0.001,
+     "max": 100000,
+     "integer": false
+    }
+   ]
+  },
+  {
+   "name": "spectrum",
+   "title": "Where each code puts its power",
+   "group": "Key ideas: Spectrum and DC",
+   "mode": "learn",
+   "lesson": 11,
+   "click": [
+    "#kitopic [data-v=\"spec\"]"
+   ],
+   "params": [
+    {
+     "key": "rate",
+     "label": "Bit rate in Mbps",
+     "input": "#kirate",
+     "default": 10,
+     "min": 0.001,
+     "max": 100000,
+     "integer": false
+    }
+   ]
+  },
+  {
+   "name": "noise",
+   "title": "Bit errors against noise",
+   "group": "Key ideas: Noise and errors",
+   "mode": "learn",
+   "lesson": 11,
+   "click": [
+    "#kitopic [data-v=\"noise\"]"
+   ],
+   "params": [
+    {
+     "key": "ebn0",
+     "label": "Eb/N0 (energy per bit over noise density) in dB (decibels), 0 to 14",
+     "input": "#kiebn",
+     "default": 2,
+     "min": 0,
+     "max": 14
+    },
+    {
+     "key": "rate",
+     "label": "Bit rate in Mbps",
+     "input": "#kirate",
+     "default": 10,
+     "min": 0.001,
+     "max": 100000,
+     "integer": false
+    }
+   ],
+   "keep": [
+    "#kisvg << .card"
+   ]
+  },
+  {
+   "name": "noise-bits",
+   "title": "The same noise on real bits",
+   "group": "Key ideas: Noise and errors",
+   "mode": "learn",
+   "lesson": 11,
+   "click": [
+    "#kitopic [data-v=\"noise\"]"
+   ],
+   "keep": [
+    "#kiebn << .row",
+    "#kisvg2 << .card"
+   ],
+   "hide": [
+    ".relate"
+   ],
+   "params": [
+    {
+     "key": "ebn0",
+     "label": "Eb/N0 (energy per bit over noise density) in dB (decibels), 0 to 14",
+     "input": "#kiebn",
+     "default": 2,
+     "min": 0,
+     "max": 14
+    },
+    {
+     "key": "code",
+     "label": "Code",
+     "click": "#kiscode [data-v=\"{v}\"]",
+     "check": "#kiscode [data-v=\"{v}\"][aria-pressed=true]",
+     "default": "nrzl",
+     "options": [
+      {
+       "value": "nrzl",
+       "label": "NRZ-L"
+      },
+      {
+       "value": "ami",
+       "label": "Bipolar-AMI"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "real-links",
+   "title": "What real links use: from block code to signal",
+   "group": "Real links",
+   "mode": "learn",
+   "lesson": 12,
+   "width": 760,
+   "params": [
+    {
+     "key": "medium",
+     "label": "Medium",
+     "click": "#rlg [data-v=\"{v}\"]",
+     "check": "#rlg [data-v=\"{v}\"][aria-pressed=true]",
+     "default": "copper",
+     "options": [
+      {
+       "value": "copper",
+       "label": "Twisted pair"
+      },
+      {
+       "value": "coax",
+       "label": "Coaxial cable"
+      },
+      {
+       "value": "fiber",
+       "label": "Fiber"
+      }
+     ]
+    }
+   ],
+   "hide": [
+    "#rlsigt",
+    "#rlrel",
+    "#rlsigbox"
+   ]
+  },
+  {
+   "name": "real-links-signal",
+   "title": "The signal on the medium",
+   "group": "Real links",
+   "mode": "learn",
+   "lesson": 12,
+   "width": 960,
+   "params": [
+    {
+     "key": "medium",
+     "label": "Medium",
+     "click": "#rlg [data-v=\"{v}\"]",
+     "check": "#rlg [data-v=\"{v}\"][aria-pressed=true]",
+     "default": "copper",
+     "options": [
+      {
+       "value": "copper",
+       "label": "Twisted pair"
+      },
+      {
+       "value": "coax",
+       "label": "Coaxial cable"
+      },
+      {
+       "value": "fiber",
+       "label": "Fiber"
+      }
+     ]
+    }
+   ],
+   "hide": [
+    "#rlsigt",
+    "#rlrel"
+   ],
+   "keep": [
+    "#rlg << .figctls",
+    "#rltitle",
+    "#rlsigbox",
+    "#rlst"
+   ]
+  },
+  {
+   "name": "calc-signals",
+   "title": "The signals",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#c_in << .card",
+    "#c_figcard"
+   ],
+   "hide": [
+    "#view-calc > .card:first-child > h2",
+    "#view-calc > .card:first-child > h2 + p",
+    "#c_conv"
+   ],
+   "params": [
+    {
+     "key": "bits",
+     "label": "Bits to send (0s and 1s), up to 32",
+     "default": "01001100011",
+     "pattern": "[01]{1,32}"
+    },
+    {
+     "key": "codes",
+     "label": "Codes to draw, joined by commas (nrzl, nrzi, rz, ami, pseudo, b8zs, hdb3, manch, diffman, mlt3, fourb)",
+     "default": "nrzl,nrzi,ami,manch",
+     "pattern": "(nrzl|nrzi|rz|ami|pseudo|b8zs|hdb3|manch|diffman|mlt3|fourb)(,(nrzl|nrzi|rz|ami|pseudo|b8zs|hdb3|manch|diffman|mlt3|fourb)){0,10}"
+    },
+    {
+     "key": "rate",
+     "label": "Bit rate in Mbps (megabits per second)",
+     "default": 10,
+     "min": 0.001,
+     "max": 100000,
+     "integer": false
+    }
+   ]
+  },
+  {
+   "name": "calc-receiver",
+   "title": "Receiver test: a drifting clock (NRZ-L)",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#c_in << .row",
+    "#c_rx"
+   ],
+   "open": [
+    "#c_rx"
+   ],
+   "params": [
+    {
+     "key": "bits",
+     "label": "Bits to send (0s and 1s), up to 32",
+     "default": "01001100011",
+     "pattern": "[01]{1,32}"
+    },
+    {
+     "key": "drift",
+     "label": "Receiver's clock error in percent (-12 to 12)",
+     "input": "#c_drift",
+     "default": 8,
+     "min": -12,
+     "max": 12
+    }
+   ]
+  },
+  {
+   "name": "calc-decoder",
+   "title": "Decoder: from a signal back to bits",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#c_decbox"
+   ],
+   "open": [
+    "#c_decbox"
+   ],
+   "hide": [
+    "#c_decbox > p.note"
+   ],
+   "params": [
+    {
+     "key": "code",
+     "label": "Code",
+     "input": "#c_dec",
+     "default": "manch",
+     "options": [
+      {
+       "value": "nrzl",
+       "label": "Non-Return to Zero, Level"
+      },
+      {
+       "value": "nrzi",
+       "label": "Non-Return to Zero, Invert on ones"
+      },
+      {
+       "value": "rz",
+       "label": "RZ (Return to Zero), polar"
+      },
+      {
+       "value": "ami",
+       "label": "Bipolar Alternate Mark Inversion"
+      },
+      {
+       "value": "pseudo",
+       "label": "Pseudoternary"
+      },
+      {
+       "value": "b8zs",
+       "label": "Bipolar with 8-Zeros Substitution"
+      },
+      {
+       "value": "hdb3",
+       "label": "High-Density Bipolar 3-zeros"
+      },
+      {
+       "value": "manch",
+       "label": "Manchester"
+      },
+      {
+       "value": "diffman",
+       "label": "Differential Manchester"
+      },
+      {
+       "value": "mlt3",
+       "label": "Multi-Level Transmit, 3 levels"
+      },
+      {
+       "value": "fourb",
+       "label": "4B/5B, sent with NRZI"
+      }
+     ]
+    },
+    {
+     "key": "levels",
+     "label": "Levels: H or + for high, L or - for low, 0 for zero",
+     "input": "#c_decin",
+     "default": "HL LH HL HL LH",
+     "pattern": "[HhLl+0 ,\\-]{1,80}",
+     "example": "LH HL"
+    }
+   ]
+  }
+ ]
+}

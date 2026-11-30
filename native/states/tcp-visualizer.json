@@ -1,0 +1,797 @@
+{
+ "widgets": [
+  {
+   "name": "header",
+   "states": [
+    {
+     "label": "no",
+     "params": {
+      "raw": "0",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "yes",
+     "params": {
+      "raw": "1",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "header-capture",
+   "states": [
+    {
+     "label": "no",
+     "params": {
+      "raw": "0",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "yes",
+     "params": {
+      "raw": "1",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "open-timeline",
+   "states": [
+    {
+     "label": "Normal",
+     "params": {
+      "case": "normal",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Port closed",
+     "params": {
+      "case": "closed",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "SYN (synchronize) lost",
+     "params": {
+      "case": "synlost",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "SYN, ACK (acknowledgment) lost",
+     "params": {
+      "case": "salost",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "No answer at all",
+     "params": {
+      "case": "silent",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Both open at once",
+     "params": {
+      "case": "simopen",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "open-states",
+   "states": [
+    {
+     "label": "Normal",
+     "params": {
+      "case": "normal",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Port closed",
+     "params": {
+      "case": "closed",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "SYN (synchronize) lost",
+     "params": {
+      "case": "synlost",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "SYN, ACK lost",
+     "params": {
+      "case": "salost",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "No answer at all",
+     "params": {
+      "case": "silent",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Both open at once",
+     "params": {
+      "case": "simopen",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "open-capture",
+   "states": [
+    {
+     "label": "Normal",
+     "params": {
+      "case": "normal",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Port closed",
+     "params": {
+      "case": "closed",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "SYN (synchronize) lost",
+     "params": {
+      "case": "synlost",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "SYN, ACK lost",
+     "params": {
+      "case": "salost",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "No answer at all",
+     "params": {
+      "case": "silent",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Both open at once",
+     "params": {
+      "case": "simopen",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "bytes-timeline",
+   "states": [
+    {
+     "label": "off",
+     "params": {
+      "dack": "0",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "on",
+     "params": {
+      "dack": "1",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "bytes-capture",
+   "states": [
+    {
+     "label": "off",
+     "params": {
+      "dack": "0",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "on",
+     "params": {
+      "dack": "1",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "window-timeline",
+   "states": [
+    {
+     "label": "300",
+     "params": {
+      "buf": "300",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "400",
+     "params": {
+      "buf": "400",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "600",
+     "params": {
+      "buf": "600",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "1000",
+     "params": {
+      "buf": "1000",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "window-buffers",
+   "states": [
+    {
+     "label": "300",
+     "params": {
+      "buf": "300",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "400",
+     "params": {
+      "buf": "400",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "600",
+     "params": {
+      "buf": "600",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "1000",
+     "params": {
+      "buf": "1000",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "window-capture",
+   "states": [
+    {
+     "label": "300",
+     "params": {
+      "buf": "300",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "400",
+     "params": {
+      "buf": "400",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "600",
+     "params": {
+      "buf": "600",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "1000",
+     "params": {
+      "buf": "1000",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "loss-timeline",
+   "states": [
+    {
+     "label": "4",
+     "params": {
+      "n": "4",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "6",
+     "params": {
+      "n": "6",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "8",
+     "params": {
+      "n": "8",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "loss-gap",
+   "states": [
+    {
+     "label": "4",
+     "params": {
+      "n": "4",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "6",
+     "params": {
+      "n": "6",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "8",
+     "params": {
+      "n": "8",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "loss-capture",
+   "states": [
+    {
+     "label": "4",
+     "params": {
+      "n": "4",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "6",
+     "params": {
+      "n": "6",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "8",
+     "params": {
+      "n": "8",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "timer",
+   "states": [
+    {
+     "label": "none (see the formula)",
+     "params": {
+      "min": "0",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "200 ms (Linux)",
+     "params": {
+      "min": "200",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "1 s (standard)",
+     "params": {
+      "min": "1000",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "close-timeline",
+   "states": [
+    {
+     "label": "A closes first",
+     "params": {
+      "case": "aFirst",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "B closes first",
+     "params": {
+      "case": "bFirst",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "B closes at once (3 segments)",
+     "params": {
+      "case": "three",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Both close at once",
+     "params": {
+      "case": "both",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Last ACK (acknowledgment) lost",
+     "params": {
+      "case": "lastAck",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Close with unread data",
+     "params": {
+      "case": "reset",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "close-states",
+   "states": [
+    {
+     "label": "A closes first",
+     "params": {
+      "case": "aFirst",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "B closes first",
+     "params": {
+      "case": "bFirst",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "B closes at once (3 segments)",
+     "params": {
+      "case": "three",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Both close at once",
+     "params": {
+      "case": "both",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Last ACK (acknowledgment) lost",
+     "params": {
+      "case": "lastAck",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Close with unread data",
+     "params": {
+      "case": "reset",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "close-capture",
+   "states": [
+    {
+     "label": "A closes first",
+     "params": {
+      "case": "aFirst",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "B closes first",
+     "params": {
+      "case": "bFirst",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "B closes at once (3 segments)",
+     "params": {
+      "case": "three",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Both close at once",
+     "params": {
+      "case": "both",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Last ACK (acknowledgment) lost",
+     "params": {
+      "case": "lastAck",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Close with unread data",
+     "params": {
+      "case": "reset",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "state-diagram",
+   "states": [
+    {
+     "label": "Default",
+     "params": {
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "state-path",
+   "states": [
+    {
+     "label": "Default",
+     "params": {
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "state-path-timeline",
+   "states": [
+    {
+     "label": "Default",
+     "params": {
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "calc-timeline",
+   "states": [
+    {
+     "label": "Clean transfer",
+     "params": {
+      "preset": "clean",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Ethernet-sized echo",
+     "params": {
+      "preset": "echo",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Slow reader (zero window)",
+     "params": {
+      "preset": "slow",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "One loss, fast retransmit",
+     "params": {
+      "preset": "fast",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "One loss, timeout",
+     "params": {
+      "preset": "rto",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Lost ACK (acknowledgment)",
+     "params": {
+      "preset": "lostack",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "calc-buffers",
+   "states": [
+    {
+     "label": "Clean transfer",
+     "params": {
+      "preset": "clean",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Ethernet-sized echo",
+     "params": {
+      "preset": "echo",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Slow reader (zero window)",
+     "params": {
+      "preset": "slow",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "One loss, fast retransmit",
+     "params": {
+      "preset": "fast",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "One loss, timeout",
+     "params": {
+      "preset": "rto",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Lost ACK (acknowledgment)",
+     "params": {
+      "preset": "lostack",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "calc-states",
+   "states": [
+    {
+     "label": "Clean transfer",
+     "params": {
+      "preset": "clean",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Ethernet-sized echo",
+     "params": {
+      "preset": "echo",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Slow reader (zero window)",
+     "params": {
+      "preset": "slow",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "One loss, fast retransmit",
+     "params": {
+      "preset": "fast",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "One loss, timeout",
+     "params": {
+      "preset": "rto",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Lost ACK (acknowledgment)",
+     "params": {
+      "preset": "lostack",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "calc-capture",
+   "states": [
+    {
+     "label": "Clean transfer",
+     "params": {
+      "preset": "clean",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Ethernet-sized echo",
+     "params": {
+      "preset": "echo",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Slow reader (zero window)",
+     "params": {
+      "preset": "slow",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "One loss, fast retransmit",
+     "params": {
+      "preset": "fast",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "One loss, timeout",
+     "params": {
+      "preset": "rto",
+      "autoplay": "0"
+     }
+    },
+    {
+     "label": "Lost ACK (acknowledgment)",
+     "params": {
+      "preset": "lostack",
+      "autoplay": "0"
+     }
+    }
+   ]
+  },
+  {
+   "name": "calc-decode",
+   "states": [
+    {
+     "label": "Default",
+     "params": {
+      "autoplay": "0"
+     }
+    }
+   ]
+  }
+ ]
+}

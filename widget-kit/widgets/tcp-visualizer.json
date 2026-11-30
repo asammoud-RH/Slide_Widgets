@@ -1,0 +1,1525 @@
+{
+ "app": "TCP Visualizer",
+ "published": "https://asammoud-rh.github.io/Communication_Networks/Visualizers/TCP_Visualizer/tcp-visualizer.html",
+ "width": 960,
+ "widgets": [
+  {
+   "name": "header",
+   "title": "Pick a segment: the TCP (Transmission Control Protocol) header",
+   "group": "Learn, Lesson 1: A segment and its header",
+   "mode": "learn",
+   "lesson": 1,
+   "keep": [
+    "#l1hdr << .card"
+   ],
+   "params": [
+    {
+     "key": "raw",
+     "label": "Raw 32-bit numbers (not relative)",
+     "input": "#l1raw",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "no"
+      },
+      {
+       "value": "1",
+       "label": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "header-capture",
+   "title": "Wireshark-style capture at Host A (a short connection)",
+   "group": "Learn, Lesson 1: A segment and its header",
+   "mode": "learn",
+   "lesson": 1,
+   "keep": [
+    "#l1pk << details"
+   ],
+   "open": [
+    "#l1pk << details"
+   ],
+   "params": [
+    {
+     "key": "raw",
+     "label": "Raw 32-bit numbers (not relative)",
+     "input": "#l1raw",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "no"
+      },
+      {
+       "value": "1",
+       "label": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open-timeline",
+   "title": "Timeline: opening a connection",
+   "group": "Learn, Lesson 2: Opening a connection",
+   "mode": "learn",
+   "lesson": 2,
+   "keep": [
+    "#l2case",
+    "#ldr << .card"
+   ],
+   "params": [
+    {
+     "key": "case",
+     "label": "Case",
+     "click": "#l2case [data-k=\"{v}\"]",
+     "check": "#l2case [data-k=\"{v}\"][aria-pressed=true]",
+     "default": "normal",
+     "options": [
+      {
+       "value": "normal",
+       "label": "Normal"
+      },
+      {
+       "value": "closed",
+       "label": "Port closed"
+      },
+      {
+       "value": "synlost",
+       "label": "SYN (synchronize) lost"
+      },
+      {
+       "value": "salost",
+       "label": "SYN, ACK (acknowledgment) lost"
+      },
+      {
+       "value": "silent",
+       "label": "No answer at all"
+      },
+      {
+       "value": "simopen",
+       "label": "Both open at once"
+      }
+     ]
+    },
+    {
+     "key": "raw",
+     "label": "Raw numbers (not relative)",
+     "input": "#l2raw",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "label": "no"
+      },
+      {
+       "value": "1",
+       "label": "yes"
+      }
+     ]
+    },
+    {
+     "key": "isna",
+     "label": "A's ISN (initial sequence number)",
+     "input": "#l2a",
+     "default": 3141592653,
+     "min": 0,
+     "max": 4294967295
+    },
+    {
+     "key": "isnb",
+     "label": "B's ISN (initial sequence number)",
+     "input": "#l2b",
+     "default": 2718281828,
+     "min": 0,
+     "max": 4294967295
+    }
+   ]
+  },
+  {
+   "name": "open-states",
+   "title": "The TCP (Transmission Control Protocol) state-transition diagram: opening",
+   "group": "Learn, Lesson 2: Opening a connection",
+   "mode": "learn",
+   "lesson": 2,
+   "keep": [
+    "#l2case",
+    "#smf << details"
+   ],
+   "open": [
+    "#smf << details"
+   ],
+   "params": [
+    {
+     "key": "case",
+     "label": "Case",
+     "click": "#l2case [data-k=\"{v}\"]",
+     "check": "#l2case [data-k=\"{v}\"][aria-pressed=true]",
+     "default": "normal",
+     "options": [
+      {
+       "value": "normal",
+       "label": "Normal"
+      },
+      {
+       "value": "closed",
+       "label": "Port closed"
+      },
+      {
+       "value": "synlost",
+       "label": "SYN (synchronize) lost"
+      },
+      {
+       "value": "salost",
+       "label": "SYN, ACK lost"
+      },
+      {
+       "value": "silent",
+       "label": "No answer at all"
+      },
+      {
+       "value": "simopen",
+       "label": "Both open at once"
+      }
+     ]
+    },
+    {
+     "key": "raw",
+     "label": "Raw numbers (not relative)",
+     "input": "#l2raw",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "label": "no"
+      },
+      {
+       "value": "1",
+       "label": "yes"
+      }
+     ]
+    }
+   ],
+   "hide": [
+    "#lfig details.fold > p.cmdnote"
+   ]
+  },
+  {
+   "name": "open-capture",
+   "title": "Wireshark-style capture at Host A: opening",
+   "group": "Learn, Lesson 2: Opening a connection",
+   "mode": "learn",
+   "lesson": 2,
+   "keep": [
+    "#l2case",
+    "#pk << details"
+   ],
+   "open": [
+    "#pk << details"
+   ],
+   "params": [
+    {
+     "key": "case",
+     "label": "Case",
+     "click": "#l2case [data-k=\"{v}\"]",
+     "check": "#l2case [data-k=\"{v}\"][aria-pressed=true]",
+     "default": "normal",
+     "options": [
+      {
+       "value": "normal",
+       "label": "Normal"
+      },
+      {
+       "value": "closed",
+       "label": "Port closed"
+      },
+      {
+       "value": "synlost",
+       "label": "SYN (synchronize) lost"
+      },
+      {
+       "value": "salost",
+       "label": "SYN, ACK lost"
+      },
+      {
+       "value": "silent",
+       "label": "No answer at all"
+      },
+      {
+       "value": "simopen",
+       "label": "Both open at once"
+      }
+     ]
+    },
+    {
+     "key": "raw",
+     "label": "Raw numbers (not relative)",
+     "input": "#l2raw",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "label": "no"
+      },
+      {
+       "value": "1",
+       "label": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bytes-timeline",
+   "title": "Timeline: sequence and acknowledgment numbers",
+   "group": "Learn, Lesson 3: Numbering every byte",
+   "mode": "learn",
+   "lesson": 3,
+   "keep": [
+    "@controls",
+    "#ldr << .card"
+   ],
+   "params": [
+    {
+     "key": "a",
+     "label": "Bytes A writes",
+     "input": "#l3a",
+     "default": 250,
+     "min": 1,
+     "max": 900
+    },
+    {
+     "key": "b",
+     "label": "Bytes B replies",
+     "input": "#l3b",
+     "default": 60,
+     "min": 0,
+     "max": 400
+    },
+    {
+     "key": "dack",
+     "label": "Delayed ACKs (acknowledgments)",
+     "input": "#l3d",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "off"
+      },
+      {
+       "value": "1",
+       "label": "on"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "bytes-capture",
+   "title": "Wireshark-style capture at Host A: numbering every byte",
+   "group": "Learn, Lesson 3: Numbering every byte",
+   "mode": "learn",
+   "lesson": 3,
+   "keep": [
+    "@controls",
+    "#pk << details"
+   ],
+   "open": [
+    "#pk << details"
+   ],
+   "params": [
+    {
+     "key": "a",
+     "label": "Bytes A writes",
+     "input": "#l3a",
+     "default": 250,
+     "min": 1,
+     "max": 900
+    },
+    {
+     "key": "b",
+     "label": "Bytes B replies",
+     "input": "#l3b",
+     "default": 60,
+     "min": 0,
+     "max": 400
+    },
+    {
+     "key": "dack",
+     "label": "Delayed ACKs (acknowledgments)",
+     "input": "#l3d",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "off"
+      },
+      {
+       "value": "1",
+       "label": "on"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "window-timeline",
+   "title": "Timeline: A sends 1000 bytes into B's window",
+   "group": "Learn, Lesson 4: Flow control: the sliding window",
+   "mode": "learn",
+   "lesson": 4,
+   "keep": [
+    "@controls",
+    "#ldr << .card"
+   ],
+   "params": [
+    {
+     "key": "buf",
+     "label": "B's buffer in bytes",
+     "input": "#l4b",
+     "default": "400",
+     "options": [
+      {
+       "value": "300"
+      },
+      {
+       "value": "400"
+      },
+      {
+       "value": "600"
+      },
+      {
+       "value": "1000"
+      }
+     ]
+    },
+    {
+     "key": "read",
+     "label": "B's application",
+     "input": "#l4r",
+     "default": "pause2",
+     "options": [
+      {
+       "value": "now",
+       "label": "reads at once"
+      },
+      {
+       "value": "pause2",
+       "label": "pauses for 2 s"
+      },
+      {
+       "value": "pause5",
+       "label": "pauses for 5 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "window-buffers",
+   "title": "Buffers and the window",
+   "group": "Learn, Lesson 4: Flow control: the sliding window",
+   "mode": "learn",
+   "lesson": 4,
+   "keep": [
+    "@controls",
+    "#rib << .card"
+   ],
+   "params": [
+    {
+     "key": "buf",
+     "label": "B's buffer in bytes",
+     "input": "#l4b",
+     "default": "400",
+     "options": [
+      {
+       "value": "300"
+      },
+      {
+       "value": "400"
+      },
+      {
+       "value": "600"
+      },
+      {
+       "value": "1000"
+      }
+     ]
+    },
+    {
+     "key": "read",
+     "label": "B's application",
+     "input": "#l4r",
+     "default": "pause2",
+     "options": [
+      {
+       "value": "now",
+       "label": "reads at once"
+      },
+      {
+       "value": "pause2",
+       "label": "pauses for 2 s"
+      },
+      {
+       "value": "pause5",
+       "label": "pauses for 5 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "window-capture",
+   "title": "Wireshark-style capture at Host A: the sliding window",
+   "group": "Learn, Lesson 4: Flow control: the sliding window",
+   "mode": "learn",
+   "lesson": 4,
+   "keep": [
+    "@controls",
+    "#pk << details"
+   ],
+   "open": [
+    "#pk << details"
+   ],
+   "params": [
+    {
+     "key": "buf",
+     "label": "B's buffer in bytes",
+     "input": "#l4b",
+     "default": "400",
+     "options": [
+      {
+       "value": "300"
+      },
+      {
+       "value": "400"
+      },
+      {
+       "value": "600"
+      },
+      {
+       "value": "1000"
+      }
+     ]
+    },
+    {
+     "key": "read",
+     "label": "B's application",
+     "input": "#l4r",
+     "default": "pause2",
+     "options": [
+      {
+       "value": "now",
+       "label": "reads at once"
+      },
+      {
+       "value": "pause2",
+       "label": "pauses for 2 s"
+      },
+      {
+       "value": "pause5",
+       "label": "pauses for 5 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "loss-timeline",
+   "title": "Timeline: loss and retransmission",
+   "group": "Learn, Lesson 5: Loss and retransmission",
+   "mode": "learn",
+   "lesson": 5,
+   "keep": [
+    "@controls",
+    "#l5l",
+    "#l5ack",
+    "#ldr << .card"
+   ],
+   "params": [
+    {
+     "key": "n",
+     "label": "Segments A sends",
+     "input": "#l5n",
+     "default": "8",
+     "options": [
+      {
+       "value": "4"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "8"
+      }
+     ]
+    },
+    {
+     "key": "sack",
+     "label": "SACK (Selective Acknowledgment)",
+     "input": "#l5s",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "label": "off"
+      },
+      {
+       "value": "1",
+       "label": "on"
+      }
+     ]
+    },
+    {
+     "key": "toggle",
+     "label": "Segments to switch between lost and delivered (segment 3 starts lost), joined by -",
+     "click": "#l5l [data-k=\"{v}\"]",
+     "multi": true,
+     "default": "",
+     "pattern": "[1-8](-[1-8]){0,7}",
+     "example": "5"
+    }
+   ]
+  },
+  {
+   "name": "loss-gap",
+   "title": "The gap, step by step",
+   "group": "Learn, Lesson 5: Loss and retransmission",
+   "mode": "learn",
+   "lesson": 5,
+   "keep": [
+    "@controls",
+    "#l5l",
+    "#l5ack",
+    "#lossf << .card"
+   ],
+   "params": [
+    {
+     "key": "n",
+     "label": "Segments A sends",
+     "input": "#l5n",
+     "default": "8",
+     "options": [
+      {
+       "value": "4"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "8"
+      }
+     ]
+    },
+    {
+     "key": "sack",
+     "label": "SACK (Selective Acknowledgment)",
+     "input": "#l5s",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "label": "off"
+      },
+      {
+       "value": "1",
+       "label": "on"
+      }
+     ]
+    },
+    {
+     "key": "toggle",
+     "label": "Segments to switch between lost and delivered (segment 3 starts lost), joined by -",
+     "click": "#l5l [data-k=\"{v}\"]",
+     "multi": true,
+     "default": "",
+     "pattern": "[1-8](-[1-8]){0,7}",
+     "example": "5"
+    }
+   ]
+  },
+  {
+   "name": "loss-capture",
+   "title": "Wireshark-style capture at Host A: loss and retransmission",
+   "group": "Learn, Lesson 5: Loss and retransmission",
+   "mode": "learn",
+   "lesson": 5,
+   "keep": [
+    "@controls",
+    "#l5l",
+    "#l5ack",
+    "#pk << details"
+   ],
+   "open": [
+    "#pk << details"
+   ],
+   "params": [
+    {
+     "key": "n",
+     "label": "Segments A sends",
+     "input": "#l5n",
+     "default": "8",
+     "options": [
+      {
+       "value": "4"
+      },
+      {
+       "value": "6"
+      },
+      {
+       "value": "8"
+      }
+     ]
+    },
+    {
+     "key": "sack",
+     "label": "SACK (Selective Acknowledgment)",
+     "input": "#l5s",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "label": "off"
+      },
+      {
+       "value": "1",
+       "label": "on"
+      }
+     ]
+    },
+    {
+     "key": "toggle",
+     "label": "Segments to switch between lost and delivered (segment 3 starts lost), joined by -",
+     "click": "#l5l [data-k=\"{v}\"]",
+     "multi": true,
+     "default": "",
+     "pattern": "[1-8](-[1-8]){0,7}",
+     "example": "5"
+    }
+   ]
+  },
+  {
+   "name": "timer",
+   "title": "SRTT (smoothed round-trip time) and RTO (retransmission timeout) after each sample",
+   "group": "Learn, Lesson 6: Setting the timer",
+   "mode": "learn",
+   "lesson": 6,
+   "keep": [
+    "@controls",
+    "#l6k",
+    "#l6p << .card"
+   ],
+   "params": [
+    {
+     "key": "samples",
+     "label": "Round-trip time samples in ms (milliseconds), joined by commas",
+     "input": "#l6s",
+     "default": "100, 120, 300, 110, 90, 95",
+     "pattern": "\\d{1,6}( ?, ?\\d{1,6}){0,19}",
+     "example": "100,200,150,120"
+    },
+    {
+     "key": "min",
+     "label": "Minimum RTO (retransmission timeout)",
+     "input": "#l6m",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "none (see the formula)"
+      },
+      {
+       "value": "200",
+       "label": "200 ms (Linux)"
+      },
+      {
+       "value": "1000",
+       "label": "1 s (standard)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "close-timeline",
+   "title": "Timeline: closing and TIME_WAIT",
+   "group": "Learn, Lesson 7: Closing and TIME_WAIT",
+   "mode": "learn",
+   "lesson": 7,
+   "keep": [
+    "#l7case",
+    "#ldr << .card"
+   ],
+   "params": [
+    {
+     "key": "case",
+     "label": "Case",
+     "click": "#l7case [data-k=\"{v}\"]",
+     "check": "#l7case [data-k=\"{v}\"][aria-pressed=true]",
+     "default": "aFirst",
+     "options": [
+      {
+       "value": "aFirst",
+       "label": "A closes first"
+      },
+      {
+       "value": "bFirst",
+       "label": "B closes first"
+      },
+      {
+       "value": "three",
+       "label": "B closes at once (3 segments)"
+      },
+      {
+       "value": "both",
+       "label": "Both close at once"
+      },
+      {
+       "value": "lastAck",
+       "label": "Last ACK (acknowledgment) lost"
+      },
+      {
+       "value": "reset",
+       "label": "Close with unread data"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "close-states",
+   "title": "The TCP (Transmission Control Protocol) state-transition diagram: closing",
+   "group": "Learn, Lesson 7: Closing and TIME_WAIT",
+   "mode": "learn",
+   "lesson": 7,
+   "keep": [
+    "#l7case",
+    "#smf << details"
+   ],
+   "open": [
+    "#smf << details"
+   ],
+   "hide": [
+    "#lfig details.fold > p.cmdnote"
+   ],
+   "params": [
+    {
+     "key": "case",
+     "label": "Case",
+     "click": "#l7case [data-k=\"{v}\"]",
+     "check": "#l7case [data-k=\"{v}\"][aria-pressed=true]",
+     "default": "aFirst",
+     "options": [
+      {
+       "value": "aFirst",
+       "label": "A closes first"
+      },
+      {
+       "value": "bFirst",
+       "label": "B closes first"
+      },
+      {
+       "value": "three",
+       "label": "B closes at once (3 segments)"
+      },
+      {
+       "value": "both",
+       "label": "Both close at once"
+      },
+      {
+       "value": "lastAck",
+       "label": "Last ACK (acknowledgment) lost"
+      },
+      {
+       "value": "reset",
+       "label": "Close with unread data"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "close-capture",
+   "title": "Wireshark-style capture at Host A: closing",
+   "group": "Learn, Lesson 7: Closing and TIME_WAIT",
+   "mode": "learn",
+   "lesson": 7,
+   "keep": [
+    "#l7case",
+    "#pk << details"
+   ],
+   "open": [
+    "#pk << details"
+   ],
+   "params": [
+    {
+     "key": "case",
+     "label": "Case",
+     "click": "#l7case [data-k=\"{v}\"]",
+     "check": "#l7case [data-k=\"{v}\"][aria-pressed=true]",
+     "default": "aFirst",
+     "options": [
+      {
+       "value": "aFirst",
+       "label": "A closes first"
+      },
+      {
+       "value": "bFirst",
+       "label": "B closes first"
+      },
+      {
+       "value": "three",
+       "label": "B closes at once (3 segments)"
+      },
+      {
+       "value": "both",
+       "label": "Both close at once"
+      },
+      {
+       "value": "lastAck",
+       "label": "Last ACK (acknowledgment) lost"
+      },
+      {
+       "value": "reset",
+       "label": "Close with unread data"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "state-diagram",
+   "title": "The TCP (Transmission Control Protocol) state diagram, step by step",
+   "group": "Learn, Lesson 8: The state diagram, step by step",
+   "mode": "learn",
+   "lesson": 8,
+   "width": 1280,
+   "keep": [
+    "#ltext > p.pp",
+    "#l8open",
+    "#l8close",
+    "@controls",
+    "#smf << .card"
+   ],
+   "params": [
+    {
+     "key": "open",
+     "label": "How it opens",
+     "click": "#l8open [data-k=\"{v}\"]",
+     "check": "#l8open [data-k=\"{v}\"][aria-pressed=true]",
+     "default": "normal",
+     "options": [
+      {
+       "value": "normal",
+       "label": "B listens, A connects"
+      },
+      {
+       "value": "listenQuit",
+       "label": "B listens, then quits"
+      },
+      {
+       "value": "giveUp",
+       "label": "A gives up before an answer"
+      },
+      {
+       "value": "simopen",
+       "label": "Both connect at once"
+      },
+      {
+       "value": "sendFirst",
+       "label": "Both listen, B sends first"
+      }
+     ]
+    },
+    {
+     "key": "close",
+     "label": "How it closes",
+     "click": "#l8close [data-k=\"{v}\"]",
+     "check": "#l8close [data-k=\"{v}\"][aria-pressed=true]",
+     "default": "aFirst",
+     "options": [
+      {
+       "value": "aFirst",
+       "label": "A closes first"
+      },
+      {
+       "value": "early",
+       "label": "A closes during the handshake (only with Both connect at once)"
+      },
+      {
+       "value": "bFirst",
+       "label": "B closes first"
+      },
+      {
+       "value": "three",
+       "label": "B closes as soon as A's FIN (finish) arrives"
+      },
+      {
+       "value": "both",
+       "label": "Both close at once"
+      }
+     ]
+    },
+    {
+     "key": "lastack",
+     "label": "Lose the last ACK (acknowledgment)",
+     "input": "#l8last",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "no"
+      },
+      {
+       "value": "1",
+       "label": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "state-path",
+   "title": "The TCP (Transmission Control Protocol) state-transition diagram: choose the path",
+   "group": "Learn, Lesson 8: The state diagram, step by step",
+   "mode": "learn",
+   "lesson": 8,
+   "width": 960,
+   "keep": [
+    "#ltext > p.pp",
+    "#l8open",
+    "#l8close",
+    "@controls",
+    "#smf << .card"
+   ],
+   "params": [
+    {
+     "key": "open",
+     "label": "How it opens",
+     "click": "#l8open [data-k=\"{v}\"]",
+     "check": "#l8open [data-k=\"{v}\"][aria-pressed=true]",
+     "default": "normal",
+     "options": [
+      {
+       "value": "normal",
+       "label": "B listens, A connects"
+      },
+      {
+       "value": "listenQuit",
+       "label": "B listens, then quits"
+      },
+      {
+       "value": "giveUp",
+       "label": "A gives up before an answer"
+      },
+      {
+       "value": "simopen",
+       "label": "Both connect at once"
+      },
+      {
+       "value": "sendFirst",
+       "label": "Both listen, B sends first"
+      }
+     ]
+    },
+    {
+     "key": "close",
+     "label": "How it closes",
+     "click": "#l8close [data-k=\"{v}\"]",
+     "check": "#l8close [data-k=\"{v}\"][aria-pressed=true]",
+     "default": "aFirst",
+     "options": [
+      {
+       "value": "aFirst",
+       "label": "A closes first"
+      },
+      {
+       "value": "early",
+       "label": "A closes during the handshake (only with Both connect at once)"
+      },
+      {
+       "value": "bFirst",
+       "label": "B closes first"
+      },
+      {
+       "value": "three",
+       "label": "B closes as soon as A's FIN (finish) arrives"
+      },
+      {
+       "value": "both",
+       "label": "Both close at once"
+      }
+     ]
+    },
+    {
+     "key": "lastack",
+     "label": "Lose the last ACK (acknowledgment)",
+     "input": "#l8last",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "no"
+      },
+      {
+       "value": "1",
+       "label": "yes"
+      }
+     ]
+    }
+   ],
+   "hide": [
+    "#lfig .sbs > div:nth-child(2)"
+   ]
+  },
+  {
+   "name": "state-path-timeline",
+   "title": "Timeline: the segments behind each step of the state diagram",
+   "group": "Learn, Lesson 8: The state diagram, step by step",
+   "mode": "learn",
+   "lesson": 8,
+   "width": 960,
+   "keep": [
+    "#ltext > p.pp",
+    "#l8open",
+    "#l8close",
+    "@controls",
+    "#smf << .card"
+   ],
+   "params": [
+    {
+     "key": "open",
+     "label": "How it opens",
+     "click": "#l8open [data-k=\"{v}\"]",
+     "check": "#l8open [data-k=\"{v}\"][aria-pressed=true]",
+     "default": "normal",
+     "options": [
+      {
+       "value": "normal",
+       "label": "B listens, A connects"
+      },
+      {
+       "value": "listenQuit",
+       "label": "B listens, then quits"
+      },
+      {
+       "value": "giveUp",
+       "label": "A gives up before an answer"
+      },
+      {
+       "value": "simopen",
+       "label": "Both connect at once"
+      },
+      {
+       "value": "sendFirst",
+       "label": "Both listen, B sends first"
+      }
+     ]
+    },
+    {
+     "key": "close",
+     "label": "How it closes",
+     "click": "#l8close [data-k=\"{v}\"]",
+     "check": "#l8close [data-k=\"{v}\"][aria-pressed=true]",
+     "default": "aFirst",
+     "options": [
+      {
+       "value": "aFirst",
+       "label": "A closes first"
+      },
+      {
+       "value": "early",
+       "label": "A closes during the handshake (only with Both connect at once)"
+      },
+      {
+       "value": "bFirst",
+       "label": "B closes first"
+      },
+      {
+       "value": "three",
+       "label": "B closes as soon as A's FIN (finish) arrives"
+      },
+      {
+       "value": "both",
+       "label": "Both close at once"
+      }
+     ]
+    },
+    {
+     "key": "lastack",
+     "label": "Lose the last ACK (acknowledgment)",
+     "input": "#l8last",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "no"
+      },
+      {
+       "value": "1",
+       "label": "yes"
+      }
+     ]
+    }
+   ],
+   "hide": [
+    "#lfig .sbs > div:nth-child(1)"
+   ]
+  },
+  {
+   "name": "calc-timeline",
+   "title": "Connection sandbox: timeline",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#c_preset << .row",
+    "#c_lose << .row",
+    "#c_ldr << .card"
+   ],
+   "params": [
+    {
+     "key": "preset",
+     "label": "Preset",
+     "default": "clean",
+     "options": [
+      {
+       "value": "clean",
+       "label": "Clean transfer"
+      },
+      {
+       "value": "echo",
+       "label": "Ethernet-sized echo"
+      },
+      {
+       "value": "slow",
+       "label": "Slow reader (zero window)"
+      },
+      {
+       "value": "fast",
+       "label": "One loss, fast retransmit"
+      },
+      {
+       "value": "rto",
+       "label": "One loss, timeout"
+      },
+      {
+       "value": "lostack",
+       "label": "Lost ACK (acknowledgment)"
+      },
+      {
+       "value": "lostsyn",
+       "label": "Lost SYN (synchronize)"
+      },
+      {
+       "value": "closed",
+       "label": "Port closed (RST, reset)"
+      },
+      {
+       "value": "half",
+       "label": "Half-close"
+      },
+      {
+       "value": "simclose",
+       "label": "Simultaneous close"
+      },
+      {
+       "value": "wrap",
+       "label": "Sequence numbers wrap"
+      },
+      {
+       "value": "unread",
+       "label": "Close with unread data"
+      }
+     ]
+    },
+    {
+     "key": "lose",
+     "label": "Segments to lose, joined by -",
+     "default": "",
+     "pattern": "\\d{1,3}(-\\d{1,3}){0,9}"
+    },
+    {
+     "key": "raw",
+     "label": "Show raw numbers",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "no"
+      },
+      {
+       "value": "1",
+       "label": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "calc-buffers",
+   "title": "Connection sandbox: buffers and the window (data from A to B)",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#c_preset << .row",
+    "#c_lose << .row",
+    "#c_rib << details"
+   ],
+   "open": [
+    "#c_rib << details"
+   ],
+   "params": [
+    {
+     "key": "preset",
+     "label": "Preset",
+     "default": "clean",
+     "options": [
+      {
+       "value": "clean",
+       "label": "Clean transfer"
+      },
+      {
+       "value": "echo",
+       "label": "Ethernet-sized echo"
+      },
+      {
+       "value": "slow",
+       "label": "Slow reader (zero window)"
+      },
+      {
+       "value": "fast",
+       "label": "One loss, fast retransmit"
+      },
+      {
+       "value": "rto",
+       "label": "One loss, timeout"
+      },
+      {
+       "value": "lostack",
+       "label": "Lost ACK (acknowledgment)"
+      },
+      {
+       "value": "lostsyn",
+       "label": "Lost SYN (synchronize)"
+      },
+      {
+       "value": "closed",
+       "label": "Port closed (RST, reset)"
+      },
+      {
+       "value": "half",
+       "label": "Half-close"
+      },
+      {
+       "value": "simclose",
+       "label": "Simultaneous close"
+      },
+      {
+       "value": "wrap",
+       "label": "Sequence numbers wrap"
+      },
+      {
+       "value": "unread",
+       "label": "Close with unread data"
+      }
+     ]
+    },
+    {
+     "key": "lose",
+     "label": "Segments to lose, joined by -",
+     "default": "",
+     "pattern": "\\d{1,3}(-\\d{1,3}){0,9}"
+    }
+   ]
+  },
+  {
+   "name": "calc-states",
+   "title": "Connection sandbox: state-transition diagram",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#c_preset << .row",
+    "#c_lose << .row",
+    "#c_sm << details"
+   ],
+   "open": [
+    "#c_sm << details"
+   ],
+   "params": [
+    {
+     "key": "preset",
+     "label": "Preset",
+     "default": "clean",
+     "options": [
+      {
+       "value": "clean",
+       "label": "Clean transfer"
+      },
+      {
+       "value": "echo",
+       "label": "Ethernet-sized echo"
+      },
+      {
+       "value": "slow",
+       "label": "Slow reader (zero window)"
+      },
+      {
+       "value": "fast",
+       "label": "One loss, fast retransmit"
+      },
+      {
+       "value": "rto",
+       "label": "One loss, timeout"
+      },
+      {
+       "value": "lostack",
+       "label": "Lost ACK (acknowledgment)"
+      },
+      {
+       "value": "lostsyn",
+       "label": "Lost SYN (synchronize)"
+      },
+      {
+       "value": "closed",
+       "label": "Port closed (RST, reset)"
+      },
+      {
+       "value": "half",
+       "label": "Half-close"
+      },
+      {
+       "value": "simclose",
+       "label": "Simultaneous close"
+      },
+      {
+       "value": "wrap",
+       "label": "Sequence numbers wrap"
+      },
+      {
+       "value": "unread",
+       "label": "Close with unread data"
+      }
+     ]
+    },
+    {
+     "key": "lose",
+     "label": "Segments to lose, joined by -",
+     "default": "",
+     "pattern": "\\d{1,3}(-\\d{1,3}){0,9}"
+    }
+   ],
+   "hide": [
+    "#calcRoot details.fold > p.cmdnote"
+   ]
+  },
+  {
+   "name": "calc-capture",
+   "title": "Connection sandbox: Wireshark-style capture at Host A",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#c_preset << .row",
+    "#c_lose << .row",
+    "#c_pk << details"
+   ],
+   "open": [
+    "#c_pk << details"
+   ],
+   "params": [
+    {
+     "key": "preset",
+     "label": "Preset",
+     "default": "clean",
+     "options": [
+      {
+       "value": "clean",
+       "label": "Clean transfer"
+      },
+      {
+       "value": "echo",
+       "label": "Ethernet-sized echo"
+      },
+      {
+       "value": "slow",
+       "label": "Slow reader (zero window)"
+      },
+      {
+       "value": "fast",
+       "label": "One loss, fast retransmit"
+      },
+      {
+       "value": "rto",
+       "label": "One loss, timeout"
+      },
+      {
+       "value": "lostack",
+       "label": "Lost ACK (acknowledgment)"
+      },
+      {
+       "value": "lostsyn",
+       "label": "Lost SYN (synchronize)"
+      },
+      {
+       "value": "closed",
+       "label": "Port closed (RST, reset)"
+      },
+      {
+       "value": "half",
+       "label": "Half-close"
+      },
+      {
+       "value": "simclose",
+       "label": "Simultaneous close"
+      },
+      {
+       "value": "wrap",
+       "label": "Sequence numbers wrap"
+      },
+      {
+       "value": "unread",
+       "label": "Close with unread data"
+      }
+     ]
+    },
+    {
+     "key": "lose",
+     "label": "Segments to lose, joined by -",
+     "default": "",
+     "pattern": "\\d{1,3}(-\\d{1,3}){0,9}"
+    },
+    {
+     "key": "raw",
+     "label": "Show raw numbers",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "no"
+      },
+      {
+       "value": "1",
+       "label": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "calc-decode",
+   "title": "Decode a TCP (Transmission Control Protocol) header",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#q_hex << details"
+   ],
+   "open": [
+    "#q_hex << details"
+   ],
+   "params": []
+  }
+ ]
+}

@@ -1,0 +1,631 @@
+{
+ "app": "Socket Programming Visualizer",
+ "published": "https://asammoud-rh.github.io/Communication_Networks/Visualizers/Socket_Programming_Visualizer/socket-programming-visualizer.html",
+ "width": 1280,
+ "widgets": [
+  {
+   "name": "idea-process",
+   "title": "A program and a process",
+   "group": "Learn, Lesson 1: What the operating system does",
+   "mode": "learn",
+   "lesson": 1,
+   "width": 960,
+   "keep": [
+    "#l1ideas .fig"
+   ],
+   "hide": [],
+   "click": [],
+   "params": []
+  },
+  {
+   "name": "idea-kernel",
+   "title": "The operating system and its kernel",
+   "group": "Learn, Lesson 1: What the operating system does",
+   "mode": "learn",
+   "lesson": 1,
+   "width": 960,
+   "keep": [
+    "#l1ideas .fig"
+   ],
+   "hide": [],
+   "click": [
+    "#l1ideas [data-inext]"
+   ],
+   "params": []
+  },
+  {
+   "name": "idea-descriptors",
+   "title": "File descriptors",
+   "group": "Learn, Lesson 1: What the operating system does",
+   "mode": "learn",
+   "lesson": 1,
+   "width": 960,
+   "keep": [
+    "#l1ideas .fig"
+   ],
+   "hide": [],
+   "click": [
+    "#l1ideas [data-inext]",
+    "#l1ideas [data-inext]"
+   ],
+   "params": []
+  },
+  {
+   "name": "idea-buffers",
+   "title": "Buffers",
+   "group": "Learn, Lesson 1: What the operating system does",
+   "mode": "learn",
+   "lesson": 1,
+   "width": 960,
+   "keep": [
+    "#l1ideas .fig"
+   ],
+   "hide": [],
+   "click": [
+    "#l1ideas [data-inext]",
+    "#l1ideas [data-inext]",
+    "#l1ideas [data-inext]"
+   ],
+   "params": [
+    {
+     "key": "lang",
+     "label": "Program language",
+     "default": "c",
+     "options": [
+      {
+       "value": "c",
+       "label": "C"
+      },
+      {
+       "value": "py",
+       "label": "Python"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "idea-waiting",
+   "title": "Running and waiting",
+   "group": "Learn, Lesson 1: What the operating system does",
+   "mode": "learn",
+   "lesson": 1,
+   "width": 960,
+   "keep": [
+    "#l1ideas .fig"
+   ],
+   "hide": [],
+   "click": [
+    "#l1ideas [data-inext]",
+    "#l1ideas [data-inext]",
+    "#l1ideas [data-inext]",
+    "#l1ideas [data-inext]"
+   ],
+   "params": [
+    {
+     "key": "lang",
+     "label": "Program language",
+     "default": "c",
+     "options": [
+      {
+       "value": "c",
+       "label": "C"
+      },
+      {
+       "value": "py",
+       "label": "Python"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "run-os",
+   "title": "Your computer: Counter and Reader",
+   "group": "Learn, Lesson 1: What the operating system does",
+   "mode": "learn",
+   "lesson": 1,
+   "width": 960,
+   "keep": [
+    "#l1run"
+   ],
+   "hide": [
+    "#l1run details",
+    "#l1run .relate"
+   ],
+   "params": [
+    {
+     "key": "lang",
+     "label": "Program language",
+     "default": "c",
+     "options": [
+      {
+       "value": "c",
+       "label": "C"
+      },
+      {
+       "value": "py",
+       "label": "Python"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "run-socket",
+   "title": "A server and one client",
+   "group": "Learn, Lesson 2: A socket is an endpoint",
+   "mode": "learn",
+   "lesson": 2,
+   "width": 960,
+   "keep": [
+    "#l2run"
+   ],
+   "hide": [
+    "#l2run details"
+   ],
+   "params": [
+    {
+     "key": "lang",
+     "label": "Program language",
+     "default": "c",
+     "options": [
+      {
+       "value": "c",
+       "label": "C"
+      },
+      {
+       "value": "py",
+       "label": "Python"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "idea-byte-order",
+   "title": "Byte order, and why C needs htons() (host to network, short)",
+   "group": "Learn, Lesson 3: socket, bind, listen",
+   "mode": "learn",
+   "lesson": 3,
+   "width": 960,
+   "keep": [
+    "#l3ideas .fig"
+   ],
+   "hide": [],
+   "params": []
+  },
+  {
+   "name": "run-server",
+   "title": "The server host: socket, bind, listen",
+   "group": "Learn, Lesson 3: socket, bind, listen",
+   "mode": "learn",
+   "lesson": 3,
+   "width": 960,
+   "keep": [
+    "#l3run << .runcard"
+   ],
+   "hide": [
+    "#l3run details",
+    "#l3run << .runcard .relate"
+   ],
+   "params": [
+    {
+     "key": "case",
+     "label": "Case",
+     "click": "#l3sc [data-sc=\"{v}\"]",
+     "check": "#l3sc [data-sc=\"{v}\"][aria-pressed=true]",
+     "default": "ok",
+     "options": [
+      {
+       "value": "ok",
+       "label": "Normal"
+      },
+      {
+       "value": "lo",
+       "label": "Bound to 127.0.0.1 (loopback)"
+      },
+      {
+       "value": "nohtons",
+       "label": "htons() left out (C only)"
+      },
+      {
+       "value": "p80",
+       "label": "Port 80"
+      }
+     ]
+    },
+    {
+     "key": "lang",
+     "label": "Program language",
+     "default": "c",
+     "options": [
+      {
+       "value": "c",
+       "label": "C"
+      },
+      {
+       "value": "py",
+       "label": "Python"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "run-connect",
+   "title": "A server and one client: connect and accept",
+   "group": "Learn, Lesson 4: connect and accept",
+   "mode": "learn",
+   "lesson": 4,
+   "width": 960,
+   "keep": [
+    "#l4run << .runcard"
+   ],
+   "hide": [
+    "#l4run details",
+    "#l4hint"
+   ],
+   "params": [
+    {
+     "key": "case",
+     "label": "Case",
+     "click": "#l4sc [data-sc=\"{v}\"]",
+     "check": "#l4sc [data-sc=\"{v}\"][aria-pressed=true]",
+     "default": "ok",
+     "options": [
+      {
+       "value": "ok",
+       "label": "Server running"
+      },
+      {
+       "value": "none",
+       "label": "No server"
+      },
+      {
+       "value": "fw",
+       "label": "A firewall drops the packets"
+      }
+     ]
+    },
+    {
+     "key": "lang",
+     "label": "Program language",
+     "default": "c",
+     "options": [
+      {
+       "value": "c",
+       "label": "C"
+      },
+      {
+       "value": "py",
+       "label": "Python"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "run-bytes",
+   "title": "Bytes, not messages",
+   "group": "Learn, Lesson 5: Bytes, not messages",
+   "mode": "learn",
+   "lesson": 5,
+   "width": 960,
+   "keep": [
+    "#l5run << .runcard"
+   ],
+   "hide": [
+    "#l5run details",
+    "#l5hint"
+   ],
+   "params": [
+    {
+     "key": "case",
+     "label": "Case",
+     "click": "#l5sc [data-sc=\"{v}\"]",
+     "check": "#l5sc [data-sc=\"{v}\"][aria-pressed=true]",
+     "default": "raw",
+     "options": [
+      {
+       "value": "raw",
+       "label": "Plain recv()"
+      },
+      {
+       "value": "lines",
+       "label": "Reading whole lines"
+      }
+     ]
+    },
+    {
+     "key": "lang",
+     "label": "Program language",
+     "default": "c",
+     "options": [
+      {
+       "value": "c",
+       "label": "C"
+      },
+      {
+       "value": "py",
+       "label": "Python"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "run-blocking",
+   "title": "Blocking: which calls wait, and why",
+   "group": "Learn, Lesson 6: Blocking",
+   "mode": "learn",
+   "lesson": 6,
+   "width": 960,
+   "keep": [
+    "#l6run << .runcard"
+   ],
+   "hide": [
+    "#l6run details",
+    "#l6hint"
+   ],
+   "params": [
+    {
+     "key": "case",
+     "label": "Case",
+     "click": "#l6sc [data-sc=\"{v}\"]",
+     "check": "#l6sc [data-sc=\"{v}\"][aria-pressed=true]",
+     "default": "accept",
+     "options": [
+      {
+       "value": "accept",
+       "label": "Waiting in accept()"
+      },
+      {
+       "value": "fgets",
+       "label": "Stuck on the keyboard"
+      },
+      {
+       "value": "deadlock",
+       "label": "Both wait (deadlock)"
+      },
+      {
+       "value": "full",
+       "label": "Buffers full"
+      },
+      {
+       "value": "second",
+       "label": "A second client"
+      }
+     ]
+    },
+    {
+     "key": "lang",
+     "label": "Program language",
+     "default": "c",
+     "options": [
+      {
+       "value": "c",
+       "label": "C"
+      },
+      {
+       "value": "py",
+       "label": "Python"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "run-clients",
+   "title": "Serving several clients",
+   "group": "Learn, Lesson 7: Several clients",
+   "mode": "learn",
+   "lesson": 7,
+   "width": 960,
+   "keep": [
+    "#l7run << .runcard"
+   ],
+   "hide": [
+    "#l7run details",
+    "#l7hint"
+   ],
+   "params": [
+    {
+     "key": "case",
+     "label": "Case",
+     "click": "#l7sc [data-sc=\"{v}\"]",
+     "check": "#l7sc [data-sc=\"{v}\"][aria-pressed=true]",
+     "default": "one",
+     "options": [
+      {
+       "value": "one",
+       "label": "One at a time"
+      },
+      {
+       "value": "fork",
+       "label": "A process per client (fork)"
+      },
+      {
+       "value": "poll",
+       "label": "One process watches all (poll)"
+      }
+     ]
+    },
+    {
+     "key": "lang",
+     "label": "Program language",
+     "default": "c",
+     "options": [
+      {
+       "value": "c",
+       "label": "C"
+      },
+      {
+       "value": "py",
+       "label": "Python"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "run-closing",
+   "title": "Closing, and reading the errors",
+   "group": "Learn, Lesson 8: Closing and errors",
+   "mode": "learn",
+   "lesson": 8,
+   "width": 960,
+   "keep": [
+    "#l8run << .runcard"
+   ],
+   "hide": [
+    "#l8run details",
+    "#l8hint"
+   ],
+   "params": [
+    {
+     "key": "case",
+     "label": "Case",
+     "click": "#l8sc [data-sc=\"{v}\"]",
+     "check": "#l8sc [data-sc=\"{v}\"][aria-pressed=true]",
+     "default": "cf",
+     "options": [
+      {
+       "value": "cf",
+       "label": "Client closes first"
+      },
+      {
+       "value": "restart",
+       "label": "Server restarts"
+      },
+      {
+       "value": "norestart",
+       "label": "Restart without SO_REUSEADDR"
+      },
+      {
+       "value": "pipe",
+       "label": "Writing after the server left"
+      }
+     ]
+    },
+    {
+     "key": "lang",
+     "label": "Program language",
+     "default": "c",
+     "options": [
+      {
+       "value": "c",
+       "label": "C"
+      },
+      {
+       "value": "py",
+       "label": "Python"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "calc-sandbox",
+   "title": "Scenario Sandbox: a server and up to three clients",
+   "group": "Calculator",
+   "mode": "calc",
+   "width": 960,
+   "keep": [
+    "#c_run << .runcard"
+   ],
+   "hide": [
+    "#c_run details"
+   ],
+   "params": [
+    {
+     "key": "design",
+     "label": "Server design",
+     "default": "echo",
+     "options": [
+      {
+       "value": "tcp",
+       "label": "One client at a time"
+      },
+      {
+       "value": "echo",
+       "label": "Echo server"
+      },
+      {
+       "value": "fork",
+       "label": "A process per client (fork)"
+      },
+      {
+       "value": "select",
+       "label": "One process with select()"
+      },
+      {
+       "value": "poll",
+       "label": "Chat server with poll()"
+      },
+      {
+       "value": "nonblock",
+       "label": "Non-blocking client"
+      },
+      {
+       "value": "num",
+       "label": "Length-prefixed messages"
+      },
+      {
+       "value": "greet",
+       "label": "Deadlock: both wait"
+      },
+      {
+       "value": "stuck",
+       "label": "A client that never reads"
+      }
+     ]
+    },
+    {
+     "key": "clients",
+     "label": "Clients",
+     "default": 1,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "key": "slang",
+     "label": "Server language",
+     "default": "c",
+     "options": [
+      {
+       "value": "c",
+       "label": "C"
+      },
+      {
+       "value": "py",
+       "label": "Python"
+      }
+     ]
+    },
+    {
+     "key": "clang",
+     "label": "Client language",
+     "default": "c",
+     "options": [
+      {
+       "value": "c",
+       "label": "C"
+      },
+      {
+       "value": "py",
+       "label": "Python"
+      }
+     ]
+    },
+    {
+     "key": "backlog",
+     "label": "Backlog in listen()",
+     "default": 5,
+     "min": 0,
+     "max": 5
+    }
+   ]
+  }
+ ]
+}

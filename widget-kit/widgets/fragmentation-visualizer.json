@@ -1,0 +1,744 @@
+{
+ "app": "Fragmentation Visualizer",
+ "published": "https://asammoud-rh.github.io/Communication_Networks/Visualizers/IP_Fragmentation_Visualizer/fragmentation-visualizer.html",
+ "width": 960,
+ "widgets": [
+  {
+   "name": "mtu",
+   "title": "The datagram and the link's frame",
+   "group": "Learn, Lesson 1: What is an MTU (Maximum Transmission Unit)?",
+   "mode": "learn",
+   "lesson": 1,
+   "params": [
+    {
+     "key": "link",
+     "label": "Link",
+     "input": "#l1link",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "Ethernet (1500)"
+      },
+      {
+       "value": "1",
+       "label": "Home broadband line (1492)"
+      },
+      {
+       "value": "2",
+       "label": "Encrypted tunnel (1400)"
+      },
+      {
+       "value": "3",
+       "label": "Small point-to-point link (532)"
+      },
+      {
+       "value": "4",
+       "label": "Jumbo Ethernet (9000)"
+      },
+      {
+       "value": "5",
+       "label": "Smallest allowed (68)"
+      }
+     ]
+    },
+    {
+     "key": "size",
+     "label": "Datagram size in bytes",
+     "input": "#l1n",
+     "default": 1420,
+     "min": 68,
+     "max": 65535
+    }
+   ]
+  },
+  {
+   "name": "cuts",
+   "title": "Where the cuts fall",
+   "group": "Learn, Lesson 2: Cutting a datagram",
+   "mode": "learn",
+   "lesson": 2,
+   "params": [
+    {
+     "key": "data",
+     "label": "Data bytes",
+     "input": "#l2d",
+     "default": 1400,
+     "min": 1,
+     "max": 65515
+    },
+    {
+     "key": "mtu",
+     "label": "MTU in bytes",
+     "input": "#l2m",
+     "default": 532,
+     "min": 68,
+     "max": 65535
+    }
+   ]
+  },
+  {
+   "name": "fields",
+   "title": "Header fields of the original and of each fragment",
+   "group": "Learn, Lesson 3: The header fields",
+   "mode": "learn",
+   "lesson": 3,
+   "params": [
+    {
+     "key": "data",
+     "label": "Data bytes",
+     "input": "#l3d",
+     "default": 1400,
+     "min": 1,
+     "max": 65515
+    },
+    {
+     "key": "mtu",
+     "label": "MTU in bytes",
+     "input": "#l3m",
+     "default": 532,
+     "min": 68,
+     "max": 65535
+    }
+   ]
+  },
+  {
+   "name": "path",
+   "title": "Host A sends to Host B through two routers",
+   "group": "Learn, Lesson 4: Across an internetwork",
+   "mode": "learn",
+   "lesson": 4,
+   "params": [
+    {
+     "key": "data",
+     "label": "Data bytes",
+     "input": "#l4d",
+     "default": 1400,
+     "min": 1,
+     "max": 65515
+    },
+    {
+     "key": "mtu1",
+     "label": "Link 1 MTU",
+     "input": "#l4m0",
+     "default": 1500,
+     "min": 68,
+     "max": 65535
+    },
+    {
+     "key": "mtu2",
+     "label": "Link 2 MTU",
+     "input": "#l4m1",
+     "default": 532,
+     "min": 68,
+     "max": 65535
+    },
+    {
+     "key": "mtu3",
+     "label": "Link 3 MTU",
+     "input": "#l4m2",
+     "default": 1500,
+     "min": 68,
+     "max": 65535
+    }
+   ],
+   "keep": [
+    "#l4svg << .card"
+   ]
+  },
+  {
+   "name": "path-arrive",
+   "title": "Fragments that reach Host B",
+   "group": "Learn, Lesson 4: Across an internetwork",
+   "mode": "learn",
+   "lesson": 4,
+   "params": [
+    {
+     "key": "data",
+     "label": "Data bytes",
+     "input": "#l4d",
+     "default": 1400,
+     "min": 1,
+     "max": 65515
+    },
+    {
+     "key": "mtu1",
+     "label": "Link 1 MTU",
+     "input": "#l4m0",
+     "default": 1500,
+     "min": 68,
+     "max": 65535
+    },
+    {
+     "key": "mtu2",
+     "label": "Link 2 MTU",
+     "input": "#l4m1",
+     "default": 532,
+     "min": 68,
+     "max": 65535
+    },
+    {
+     "key": "mtu3",
+     "label": "Link 3 MTU",
+     "input": "#l4m2",
+     "default": 1500,
+     "min": 68,
+     "max": 65535
+    }
+   ],
+   "keep": [
+    "#l4d << .figctls",
+    "#l4cards << .card"
+   ],
+   "open": [
+    "#l4cards << details"
+   ]
+  },
+  {
+   "name": "reassembly",
+   "title": "Host B's reassembly buffer",
+   "group": "Learn, Lesson 5: Reassembly and loss",
+   "mode": "learn",
+   "lesson": 5,
+   "params": [
+    {
+     "key": "example",
+     "label": "Example",
+     "input": "#l5s",
+     "default": "classic",
+     "options": [
+      {
+       "value": "classic",
+       "label": "1400 bytes over a 532 link: 3 fragments"
+      },
+      {
+       "value": "ping",
+       "label": "A 3000-byte ping on Ethernet: 3 fragments"
+      },
+      {
+       "value": "twice",
+       "label": "Fragmented twice: 7 fragments"
+      }
+     ]
+    },
+    {
+     "key": "lose",
+     "label": "Lose one fragment on the way",
+     "input": "#l5lose",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "no"
+      },
+      {
+       "value": "1",
+       "label": "yes"
+      }
+     ]
+    },
+    {
+     "key": "speed",
+     "label": "Animation speed",
+     "input": "#lfig .spd",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "label": "¼×"
+      },
+      {
+       "value": "1",
+       "label": "½×"
+      },
+      {
+       "value": "2",
+       "label": "1×"
+      },
+      {
+       "value": "3",
+       "label": "2×"
+      },
+      {
+       "value": "4",
+       "label": "4×"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pmtud",
+   "title": "Host A pings Host B through R1",
+   "group": "Learn, Lesson 6: Avoid it: DF (Don't Fragment) and path MTU discovery",
+   "mode": "learn",
+   "lesson": 6,
+   "params": [
+    {
+     "key": "mtu2",
+     "label": "Link 2 MTU",
+     "input": "#l6m",
+     "default": "1400",
+     "options": [
+      {
+       "value": "1500",
+       "label": "1500"
+      },
+      {
+       "value": "1492",
+       "label": "1492"
+      },
+      {
+       "value": "1450",
+       "label": "1450"
+      },
+      {
+       "value": "1400",
+       "label": "1400"
+      },
+      {
+       "value": "1280",
+       "label": "1280"
+      },
+      {
+       "value": "1000",
+       "label": "1000"
+      },
+      {
+       "value": "576",
+       "label": "576"
+      }
+     ]
+    },
+    {
+     "key": "payload",
+     "label": "Ping payload in bytes",
+     "input": "#l6n",
+     "default": 1472,
+     "min": 0,
+     "max": 65500
+    },
+    {
+     "key": "command",
+     "label": "Command",
+     "input": "#l6mode",
+     "default": "want",
+     "options": [
+      {
+       "value": "want",
+       "label": "Linux: ping -s (DF set, learns the path MTU)"
+      },
+      {
+       "value": "do",
+       "label": "Linux: ping -M do -s (DF set, never fragment)"
+      },
+      {
+       "value": "dont",
+       "label": "Linux: ping -M dont -s (DF clear)"
+      },
+      {
+       "value": "win",
+       "label": "Windows: ping -l (DF clear)"
+      },
+      {
+       "value": "winf",
+       "label": "Windows: ping -f -l (DF set)"
+      }
+     ]
+    },
+    {
+     "key": "speed",
+     "label": "Animation speed",
+     "input": "#lfig .spd",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "label": "¼×"
+      },
+      {
+       "value": "1",
+       "label": "½×"
+      },
+      {
+       "value": "2",
+       "label": "1×"
+      },
+      {
+       "value": "3",
+       "label": "2×"
+      },
+      {
+       "value": "4",
+       "label": "4×"
+      }
+     ]
+    }
+   ],
+   "keep": [
+    "#l6svg << .card"
+   ]
+  },
+  {
+   "name": "ping-terminal",
+   "title": "What the terminal shows",
+   "group": "Learn, Lesson 6: Avoid it: DF (Don't Fragment) and path MTU discovery",
+   "mode": "learn",
+   "lesson": 6,
+   "params": [
+    {
+     "key": "mtu2",
+     "label": "Link 2 MTU",
+     "input": "#l6m",
+     "default": "1400",
+     "options": [
+      {
+       "value": "1500",
+       "label": "1500"
+      },
+      {
+       "value": "1492",
+       "label": "1492"
+      },
+      {
+       "value": "1450",
+       "label": "1450"
+      },
+      {
+       "value": "1400",
+       "label": "1400"
+      },
+      {
+       "value": "1280",
+       "label": "1280"
+      },
+      {
+       "value": "1000",
+       "label": "1000"
+      },
+      {
+       "value": "576",
+       "label": "576"
+      }
+     ]
+    },
+    {
+     "key": "payload",
+     "label": "Ping payload in bytes",
+     "input": "#l6n",
+     "default": 1472,
+     "min": 0,
+     "max": 65500
+    },
+    {
+     "key": "command",
+     "label": "Command",
+     "input": "#l6mode",
+     "default": "want",
+     "options": [
+      {
+       "value": "want",
+       "label": "Linux: ping -s (DF set, learns the path MTU)"
+      },
+      {
+       "value": "do",
+       "label": "Linux: ping -M do -s (DF set, never fragment)"
+      },
+      {
+       "value": "dont",
+       "label": "Linux: ping -M dont -s (DF clear)"
+      },
+      {
+       "value": "win",
+       "label": "Windows: ping -l (DF clear)"
+      },
+      {
+       "value": "winf",
+       "label": "Windows: ping -f -l (DF set)"
+      }
+     ]
+    },
+    {
+     "key": "speed",
+     "label": "Animation speed",
+     "input": "#lfig .spd",
+     "default": "1",
+     "options": [
+      {
+       "value": "0",
+       "label": "¼×"
+      },
+      {
+       "value": "1",
+       "label": "½×"
+      },
+      {
+       "value": "2",
+       "label": "1×"
+      },
+      {
+       "value": "3",
+       "label": "2×"
+      },
+      {
+       "value": "4",
+       "label": "4×"
+      }
+     ]
+    }
+   ],
+   "keep": [
+    "#l6m << .figctls",
+    "#l6go << .figbar",
+    "#l6term << .card"
+   ],
+   "hide": [
+    "#l6cmds << details"
+   ]
+  },
+  {
+   "name": "calc-path",
+   "title": "The path and the fragments on each link",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#c_path << .card"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Size in bytes (up to 65507, the largest ping or UDP (User Datagram Protocol) payload)",
+     "default": 1392,
+     "min": 0,
+     "max": 65507
+    },
+    {
+     "key": "kind",
+     "label": "What it is",
+     "default": "ping",
+     "options": [
+      {
+       "value": "ping",
+       "label": "ping payload"
+      },
+      {
+       "value": "udp",
+       "label": "UDP (User Datagram Protocol) payload"
+      },
+      {
+       "value": "data",
+       "label": "IP (Internet Protocol) data"
+      }
+     ]
+    },
+    {
+     "key": "df",
+     "label": "DF bit",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "clear"
+      },
+      {
+       "value": "1",
+       "label": "set"
+      }
+     ]
+    },
+    {
+     "key": "mtus",
+     "label": "MTU of each link, up to 4, joined by -",
+     "default": "1500-532-1500",
+     "pattern": "\\d{2,5}(-\\d{2,5}){0,3}"
+    }
+   ]
+  },
+  {
+   "name": "calc-arrive",
+   "title": "Fragments that reach the destination",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#c_size << .figctls",
+    "#c_cards << details"
+   ],
+   "open": [
+    "#c_cards << details"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Size in bytes (up to 65507, the largest ping or UDP (User Datagram Protocol) payload)",
+     "default": 1392,
+     "min": 0,
+     "max": 65507
+    },
+    {
+     "key": "kind",
+     "label": "What it is",
+     "default": "ping",
+     "options": [
+      {
+       "value": "ping",
+       "label": "ping payload"
+      },
+      {
+       "value": "udp",
+       "label": "UDP (User Datagram Protocol) payload"
+      },
+      {
+       "value": "data",
+       "label": "IP (Internet Protocol) data"
+      }
+     ]
+    },
+    {
+     "key": "df",
+     "label": "DF bit",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "clear"
+      },
+      {
+       "value": "1",
+       "label": "set"
+      }
+     ]
+    },
+    {
+     "key": "mtus",
+     "label": "MTU of each link, up to 4, joined by -",
+     "default": "1500-532-1500",
+     "pattern": "\\d{2,5}(-\\d{2,5}){0,3}"
+    }
+   ]
+  },
+  {
+   "name": "calc-links",
+   "title": "Every link, fragment by fragment",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#c_size << .figctls",
+    "#c_all << details"
+   ],
+   "open": [
+    "#c_all << details"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Size in bytes (up to 65507, the largest ping or UDP (User Datagram Protocol) payload)",
+     "default": 1392,
+     "min": 0,
+     "max": 65507
+    },
+    {
+     "key": "kind",
+     "label": "What it is",
+     "default": "ping",
+     "options": [
+      {
+       "value": "ping",
+       "label": "ping payload"
+      },
+      {
+       "value": "udp",
+       "label": "UDP (User Datagram Protocol) payload"
+      },
+      {
+       "value": "data",
+       "label": "IP (Internet Protocol) data"
+      }
+     ]
+    },
+    {
+     "key": "df",
+     "label": "DF bit",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "clear"
+      },
+      {
+       "value": "1",
+       "label": "set"
+      }
+     ]
+    },
+    {
+     "key": "mtus",
+     "label": "MTU of each link, up to 4, joined by -",
+     "default": "1500-532-1500",
+     "pattern": "\\d{2,5}(-\\d{2,5}){0,3}"
+    }
+   ]
+  },
+  {
+   "name": "calc-ping",
+   "title": "What ping prints on Linux and Windows",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#c_size << .figctls",
+    "#c_term << details"
+   ],
+   "open": [
+    "#c_term << details"
+   ],
+   "params": [
+    {
+     "key": "size",
+     "label": "Size in bytes (up to 65507, the largest ping or UDP (User Datagram Protocol) payload)",
+     "default": 1392,
+     "min": 0,
+     "max": 65507
+    },
+    {
+     "key": "kind",
+     "label": "What it is",
+     "default": "ping",
+     "options": [
+      {
+       "value": "ping",
+       "label": "ping payload"
+      },
+      {
+       "value": "udp",
+       "label": "UDP (User Datagram Protocol) payload"
+      },
+      {
+       "value": "data",
+       "label": "IP (Internet Protocol) data"
+      }
+     ]
+    },
+    {
+     "key": "df",
+     "label": "DF bit",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "clear"
+      },
+      {
+       "value": "1",
+       "label": "set"
+      }
+     ]
+    },
+    {
+     "key": "mtus",
+     "label": "MTU of each link, up to 4, joined by -",
+     "default": "1500-532-1500",
+     "pattern": "\\d{2,5}(-\\d{2,5}){0,3}"
+    }
+   ]
+  }
+ ]
+}

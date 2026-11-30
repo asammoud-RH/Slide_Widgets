@@ -1,0 +1,190 @@
+{
+ "widgets": [
+  {
+   "name": "path",
+   "states": [
+    {
+     "label": "Start",
+     "params": {}
+    },
+    {
+     "label": "Moment 1",
+     "params": {},
+     "click": [
+      "#l6next"
+     ]
+    },
+    {
+     "label": "Moment 2",
+     "params": {},
+     "click": [
+      "#l6next",
+      "#l6next"
+     ]
+    },
+    {
+     "label": "Moment 3",
+     "params": {},
+     "click": [
+      "#l6next",
+      "#l6next",
+      "#l6next"
+     ]
+    },
+    {
+     "label": "Moment 4",
+     "params": {},
+     "click": [
+      "#l6next",
+      "#l6next",
+      "#l6next",
+      "#l6next"
+     ]
+    },
+    {
+     "label": "Moment 5",
+     "params": {},
+     "click": [
+      "#l6next",
+      "#l6next",
+      "#l6next",
+      "#l6next",
+      "#l6next"
+     ]
+    },
+    {
+     "label": "Moment 6",
+     "params": {},
+     "click": [
+      "#l6next",
+      "#l6next",
+      "#l6next",
+      "#l6next",
+      "#l6next",
+      "#l6next"
+     ]
+    },
+    {
+     "label": "Moment 7",
+     "params": {},
+     "click": [
+      "#l6next",
+      "#l6next",
+      "#l6next",
+      "#l6next",
+      "#l6next",
+      "#l6next",
+      "#l6next"
+     ]
+    },
+    {
+     "label": "Moment 8",
+     "params": {},
+     "click": [
+      "#l6next",
+      "#l6next",
+      "#l6next",
+      "#l6next",
+      "#l6next",
+      "#l6next",
+      "#l6next",
+      "#l6next"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "path-time",
+   "states": [
+    {
+     "label": "Start",
+     "params": {}
+    },
+    {
+     "label": "Moment 1",
+     "params": {},
+     "click": [
+      "#l6bnext"
+     ]
+    },
+    {
+     "label": "Moment 2",
+     "params": {},
+     "click": [
+      "#l6bnext",
+      "#l6bnext"
+     ]
+    },
+    {
+     "label": "Moment 3",
+     "params": {},
+     "click": [
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext"
+     ]
+    },
+    {
+     "label": "Moment 4",
+     "params": {},
+     "click": [
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext"
+     ]
+    },
+    {
+     "label": "Moment 5",
+     "params": {},
+     "click": [
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext"
+     ]
+    },
+    {
+     "label": "Moment 6",
+     "params": {},
+     "click": [
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext"
+     ]
+    },
+    {
+     "label": "Moment 7",
+     "params": {},
+     "click": [
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext"
+     ]
+    },
+    {
+     "label": "Moment 8",
+     "params": {},
+     "click": [
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext",
+      "#l6bnext"
+     ]
+    }
+   ]
+  }
+ ]
+}

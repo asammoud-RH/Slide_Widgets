@@ -1,0 +1,800 @@
+{
+ "widgets": [
+  {
+   "name": "nrzl",
+   "states": [
+    {
+     "label": "0 is high, 1 is low",
+     "params": {},
+     "click": [
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep"
+     ]
+    },
+    {
+     "label": "1 is high, 0 is low",
+     "params": {
+      "levels": "0"
+     },
+     "click": [
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep",
+      "#l1pstep"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lost-clock",
+   "states": [
+    {
+     "label": "Whole signal",
+     "params": {},
+     "click": [
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep"
+     ]
+    },
+    {
+     "label": "Clock 8% fast",
+     "params": {
+      "drift": "-8"
+     },
+     "click": [
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "baseline-wander",
+   "states": [
+    {
+     "label": "NRZ-L",
+     "params": {},
+     "click": [
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep"
+     ]
+    },
+    {
+     "label": "On-off",
+     "params": {
+      "code": "uni"
+     },
+     "click": [
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep"
+     ]
+    },
+    {
+     "label": "Manchester",
+     "params": {
+      "code": "manch"
+     },
+     "click": [
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep"
+     ]
+    },
+    {
+     "label": "Bipolar-AMI",
+     "params": {
+      "code": "ami"
+     },
+     "click": [
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep",
+      "#l2astep"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "nrzi",
+   "states": [
+    {
+     "label": "Whole signal",
+     "params": {},
+     "click": [
+      "#l3astep",
+      "#l3astep",
+      "#l3astep",
+      "#l3astep",
+      "#l3astep",
+      "#l3astep",
+      "#l3astep",
+      "#l3astep",
+      "#l3astep",
+      "#l3astep",
+      "#l3astep"
+     ]
+    },
+    {
+     "label": "Wires swapped",
+     "params": {},
+     "click": [
+      "#l3swap"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ami",
+   "states": [
+    {
+     "label": "With Pseudoternary",
+     "params": {},
+     "click": [
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep"
+     ]
+    },
+    {
+     "label": "Bipolar-AMI only",
+     "params": {
+      "pseudo": "0"
+     },
+     "click": [
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep",
+      "#l4astep"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "scrambling",
+   "states": [
+    {
+     "label": "B8ZS",
+     "params": {},
+     "click": [
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep"
+     ]
+    },
+    {
+     "label": "HDB3",
+     "params": {
+      "code": "hdb3"
+     },
+     "click": [
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep",
+      "#l5astep"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "manchester",
+   "states": [
+    {
+     "label": "Nothing",
+     "params": {},
+     "click": [
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep"
+     ]
+    },
+    {
+     "label": "RZ (Return to Zero)",
+     "params": {
+      "compare": "rz"
+     },
+     "click": [
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep",
+      "#l6astep"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "block-code",
+   "states": [
+    {
+     "label": "NRZI (fiber)",
+     "params": {},
+     "click": [
+      "#l7astep",
+      "#l7astep",
+      "#l7astep",
+      "#l7astep"
+     ]
+    },
+    {
+     "label": "MLT-3 (copper)",
+     "params": {
+      "line": "mlt3"
+     },
+     "click": [
+      "#l7astep",
+      "#l7astep",
+      "#l7astep",
+      "#l7astep"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "step-by-step",
+   "states": [
+    {
+     "label": "NRZ-L",
+     "params": {},
+     "click": [
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep"
+     ]
+    },
+    {
+     "label": "NRZI",
+     "params": {
+      "code": "nrzi"
+     },
+     "click": [
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep"
+     ]
+    },
+    {
+     "label": "RZ",
+     "params": {
+      "code": "rz"
+     },
+     "click": [
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep"
+     ]
+    },
+    {
+     "label": "Bipolar-AMI",
+     "params": {
+      "code": "ami"
+     },
+     "click": [
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep"
+     ]
+    },
+    {
+     "label": "Pseudoternary",
+     "params": {
+      "code": "pseudo"
+     },
+     "click": [
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep"
+     ]
+    },
+    {
+     "label": "B8ZS",
+     "params": {
+      "code": "b8zs"
+     },
+     "click": [
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep"
+     ]
+    },
+    {
+     "label": "HDB3",
+     "params": {
+      "code": "hdb3"
+     },
+     "click": [
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep"
+     ]
+    },
+    {
+     "label": "Manchester",
+     "params": {
+      "code": "manch"
+     },
+     "click": [
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep",
+      "#l8astep"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "all-codes",
+   "states": [
+    {
+     "label": "All",
+     "params": {},
+     "click": [
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep"
+     ]
+    },
+    {
+     "label": "Differential",
+     "params": {
+      "group": "diff"
+     },
+     "click": [
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep"
+     ]
+    },
+    {
+     "label": "Two levels",
+     "params": {
+      "group": "two"
+     },
+     "click": [
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep"
+     ]
+    },
+    {
+     "label": "Three levels",
+     "params": {
+      "group": "three"
+     },
+     "click": [
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep"
+     ]
+    },
+    {
+     "label": "Change in every bit",
+     "params": {
+      "group": "every"
+     },
+     "click": [
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep"
+     ]
+    },
+    {
+     "label": "Bipolar family",
+     "params": {
+      "group": "bip"
+     },
+     "click": [
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep",
+      "#l9astep"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "two-codes",
+   "states": [
+    {
+     "label": "NRZ-L and NRZI",
+     "params": {
+      "a": "nrzl",
+      "b": "nrzi"
+     },
+     "click": [
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step"
+     ]
+    },
+    {
+     "label": "Bipolar-AMI and Pseudoternary",
+     "params": {
+      "a": "ami",
+      "b": "pseudo"
+     },
+     "click": [
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step"
+     ]
+    },
+    {
+     "label": "B8ZS and HDB3",
+     "params": {
+      "a": "b8zs",
+      "b": "hdb3"
+     },
+     "click": [
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step"
+     ]
+    },
+    {
+     "label": "Manchester and Differential Manchester",
+     "params": {
+      "a": "manch",
+      "b": "diffman"
+     },
+     "click": [
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step"
+     ]
+    },
+    {
+     "label": "NRZI and MLT-3",
+     "params": {
+      "a": "nrzi",
+      "b": "mlt3"
+     },
+     "click": [
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step",
+      "#l10a_step"
+     ]
+    }
+   ]
+  }
+ ]
+}

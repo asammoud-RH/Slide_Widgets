@@ -1,0 +1,1136 @@
+{
+ "app": "Subnet Visualizer",
+ "published": "https://asammoud-rh.github.io/Communication_Networks/Visualizers/SubNet_Visualizer/subnet-visualizer.html",
+ "width": 960,
+ "widgets": [
+  {
+   "name": "mask",
+   "title": "An address and its mask, bit by bit",
+   "group": "Learn, Lesson 1: Bits and the mask",
+   "mode": "learn",
+   "lesson": 1,
+   "params": [
+    {
+     "key": "prefix",
+     "label": "Prefix length",
+     "input": "#l1p",
+     "default": 26,
+     "min": 8,
+     "max": 30
+    },
+    {
+     "key": "net",
+     "label": "First three numbers of the network, such as 192.168.10",
+     "default": "192.168.10",
+     "pattern": "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)"
+    }
+   ]
+  },
+  {
+   "name": "binary",
+   "title": "Network address, broadcast address, and hosts in binary",
+   "group": "Learn, Lesson 2: Network, broadcast, hosts",
+   "mode": "learn",
+   "lesson": 2,
+   "keep": [
+    "#l2svg << .card"
+   ],
+   "params": [
+    {
+     "key": "x",
+     "label": "Last number of the address",
+     "input": "#l2x",
+     "default": 75,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "prefix",
+     "label": "Prefix length",
+     "input": "#l2p",
+     "default": "27",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "net",
+     "label": "First three numbers of the network, such as 192.168.10",
+     "default": "192.168.10",
+     "pattern": "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)"
+    }
+   ]
+  },
+  {
+   "name": "range",
+   "title": "Where the subnet sits in the last number",
+   "group": "Learn, Lesson 2: Network, broadcast, hosts",
+   "mode": "learn",
+   "lesson": 2,
+   "keep": [
+    "#lfig .figctls",
+    "#l2line << details"
+   ],
+   "open": [
+    "#l2line << details"
+   ],
+   "params": [
+    {
+     "key": "x",
+     "label": "Last number of the address",
+     "input": "#l2x",
+     "default": 75,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "prefix",
+     "label": "Prefix length",
+     "input": "#l2p",
+     "default": "27",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "net",
+     "label": "First three numbers of the network, such as 192.168.10",
+     "default": "192.168.10",
+     "pattern": "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)"
+    }
+   ]
+  },
+  {
+   "name": "compare",
+   "title": "Compare the network bits",
+   "group": "Learn, Lesson 3: Same subnet or not?",
+   "mode": "learn",
+   "lesson": 3,
+   "keep": [
+    "#l3svg << .card"
+   ],
+   "params": [
+    {
+     "key": "x",
+     "label": "Last number of the address",
+     "input": "#l3x",
+     "default": 130,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "prefix",
+     "label": "Prefix length",
+     "input": "#l3p",
+     "default": "25",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "other",
+     "label": "Last number of the other address",
+     "input": "#l3y",
+     "default": 200,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "net",
+     "label": "First three numbers of the network, such as 192.168.10",
+     "default": "192.168.10",
+     "pattern": "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)"
+    }
+   ]
+  },
+  {
+   "name": "compare-line",
+   "title": "The subnet and the other address on the address line",
+   "group": "Learn, Lesson 3: Same subnet or not?",
+   "mode": "learn",
+   "lesson": 3,
+   "keep": [
+    "#lfig .figctls",
+    "#l3line << details"
+   ],
+   "open": [
+    "#l3line << details"
+   ],
+   "params": [
+    {
+     "key": "x",
+     "label": "Last number of the address",
+     "input": "#l3x",
+     "default": 130,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "prefix",
+     "label": "Prefix length",
+     "input": "#l3p",
+     "default": "25",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "other",
+     "label": "Last number of the other address",
+     "input": "#l3y",
+     "default": 200,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "net",
+     "label": "First three numbers of the network, such as 192.168.10",
+     "default": "192.168.10",
+     "pattern": "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)"
+    }
+   ]
+  },
+  {
+   "name": "overlap",
+   "title": "Overlapping subnets: who can ping whom",
+   "group": "Learn, Lesson 4: Overlapping subnets",
+   "mode": "learn",
+   "lesson": 4,
+   "keep": [
+    "#pcard"
+   ],
+   "hide": [
+    "#pcard .stalenote"
+   ],
+   "params": [
+    {
+     "key": "ax",
+     "label": "Host A: last number of its address",
+     "input": "#heditor [data-k=\"A\"][data-i=\"0\"][data-f=\"x\"]",
+     "default": 40,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "ap",
+     "label": "Host A: prefix length",
+     "input": "#heditor [data-k=\"A\"][data-i=\"0\"][data-f=\"p\"]",
+     "default": "24",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "bx",
+     "label": "Host B: last number of its address",
+     "input": "#heditor [data-k=\"B\"][data-i=\"0\"][data-f=\"x\"]",
+     "default": 200,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "bp",
+     "label": "Host B: prefix length",
+     "input": "#heditor [data-k=\"B\"][data-i=\"0\"][data-f=\"p\"]",
+     "default": "25",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "net",
+     "label": "First three numbers of the network, such as 192.168.10",
+     "default": "192.168.10",
+     "pattern": "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)"
+    }
+   ],
+   "width": 960
+  },
+  {
+   "name": "overlap-ranges",
+   "title": "Where each host's subnet sits",
+   "group": "Learn, Lesson 4: Overlapping subnets",
+   "mode": "learn",
+   "lesson": 4,
+   "keep": [
+    "#pcard .figctls",
+    "#aline << details"
+   ],
+   "open": [
+    "#aline << details"
+   ],
+   "params": [
+    {
+     "key": "ax",
+     "label": "Host A: last number of its address",
+     "input": "#heditor [data-k=\"A\"][data-i=\"0\"][data-f=\"x\"]",
+     "default": 40,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "ap",
+     "label": "Host A: prefix length",
+     "input": "#heditor [data-k=\"A\"][data-i=\"0\"][data-f=\"p\"]",
+     "default": "24",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "bx",
+     "label": "Host B: last number of its address",
+     "input": "#heditor [data-k=\"B\"][data-i=\"0\"][data-f=\"x\"]",
+     "default": 200,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "bp",
+     "label": "Host B: prefix length",
+     "input": "#heditor [data-k=\"B\"][data-i=\"0\"][data-f=\"p\"]",
+     "default": "25",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "net",
+     "label": "First three numbers of the network, such as 192.168.10",
+     "default": "192.168.10",
+     "pattern": "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)"
+    }
+   ]
+  },
+  {
+   "name": "decide",
+   "title": "How the sending host decides",
+   "group": "Learn, Lesson 4: Overlapping subnets",
+   "mode": "learn",
+   "lesson": 4,
+   "keep": [
+    "#pcard .figctls",
+    "#pcard .p_controls",
+    "#pcard .p_cap",
+    ".p_flow << details"
+   ],
+   "open": [
+    ".p_flow << details"
+   ],
+   "params": [
+    {
+     "key": "ax",
+     "label": "Host A: last number of its address",
+     "input": "#heditor [data-k=\"A\"][data-i=\"0\"][data-f=\"x\"]",
+     "default": 40,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "ap",
+     "label": "Host A: prefix length",
+     "input": "#heditor [data-k=\"A\"][data-i=\"0\"][data-f=\"p\"]",
+     "default": "24",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "bx",
+     "label": "Host B: last number of its address",
+     "input": "#heditor [data-k=\"B\"][data-i=\"0\"][data-f=\"x\"]",
+     "default": 200,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "bp",
+     "label": "Host B: prefix length",
+     "input": "#heditor [data-k=\"B\"][data-i=\"0\"][data-f=\"p\"]",
+     "default": "25",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "net",
+     "label": "First three numbers of the network, such as 192.168.10",
+     "default": "192.168.10",
+     "pattern": "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)"
+    }
+   ],
+   "width": 960
+  },
+  {
+   "name": "two-subnets",
+   "title": "One host in two subnets: who can ping whom",
+   "group": "Learn, Lesson 5: One host, two subnets",
+   "mode": "learn",
+   "lesson": 5,
+   "keep": [
+    "#pcard"
+   ],
+   "hide": [
+    "#pcard .stalenote"
+   ],
+   "params": [
+    {
+     "key": "ax",
+     "label": "Host A: last number of its address",
+     "input": "#heditor [data-k=\"A\"][data-i=\"0\"][data-f=\"x\"]",
+     "default": 40,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "ap",
+     "label": "Host A: prefix length",
+     "input": "#heditor [data-k=\"A\"][data-i=\"0\"][data-f=\"p\"]",
+     "default": "24",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "bx",
+     "label": "Host B: last number of its address",
+     "input": "#heditor [data-k=\"B\"][data-i=\"0\"][data-f=\"x\"]",
+     "default": 150,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "bp",
+     "label": "Host B: prefix length",
+     "input": "#heditor [data-k=\"B\"][data-i=\"0\"][data-f=\"p\"]",
+     "default": "26",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "second",
+     "label": "Host A has a second address",
+     "input": "#heditor [data-k=\"A\"][data-f=\"second\"]",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "no"
+      },
+      {
+       "value": "1",
+       "label": "yes"
+      }
+     ]
+    },
+    {
+     "key": "ax2",
+     "label": "Host A's second address: last number",
+     "input": "#heditor [data-k=\"A\"][data-i=\"1\"][data-f=\"x\"]",
+     "default": 104,
+     "min": 0,
+     "max": 255,
+     "also": {
+      "second": "1"
+     }
+    },
+    {
+     "key": "ap2",
+     "label": "Host A's second address: prefix length",
+     "input": "#heditor [data-k=\"A\"][data-i=\"1\"][data-f=\"p\"]",
+     "default": "26",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ],
+     "also": {
+      "second": "1"
+     }
+    },
+    {
+     "key": "net",
+     "label": "First three numbers of the network, such as 192.168.10",
+     "default": "192.168.10",
+     "pattern": "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)"
+    }
+   ],
+   "width": 960
+  },
+  {
+   "name": "two-subnets-decide",
+   "title": "How the sending host decides, with a second address",
+   "group": "Learn, Lesson 5: One host, two subnets",
+   "mode": "learn",
+   "lesson": 5,
+   "keep": [
+    "#pcard .figctls",
+    "#pcard .p_controls",
+    "#pcard .p_cap",
+    ".p_flow << details"
+   ],
+   "open": [
+    ".p_flow << details"
+   ],
+   "params": [
+    {
+     "key": "ax",
+     "label": "Host A: last number of its address",
+     "input": "#heditor [data-k=\"A\"][data-i=\"0\"][data-f=\"x\"]",
+     "default": 40,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "ap",
+     "label": "Host A: prefix length",
+     "input": "#heditor [data-k=\"A\"][data-i=\"0\"][data-f=\"p\"]",
+     "default": "24",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "bx",
+     "label": "Host B: last number of its address",
+     "input": "#heditor [data-k=\"B\"][data-i=\"0\"][data-f=\"x\"]",
+     "default": 150,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "bp",
+     "label": "Host B: prefix length",
+     "input": "#heditor [data-k=\"B\"][data-i=\"0\"][data-f=\"p\"]",
+     "default": "26",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "second",
+     "label": "Host A has a second address",
+     "input": "#heditor [data-k=\"A\"][data-f=\"second\"]",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "no"
+      },
+      {
+       "value": "1",
+       "label": "yes"
+      }
+     ]
+    },
+    {
+     "key": "ax2",
+     "label": "Host A's second address: last number",
+     "input": "#heditor [data-k=\"A\"][data-i=\"1\"][data-f=\"x\"]",
+     "default": 104,
+     "min": 0,
+     "max": 255,
+     "also": {
+      "second": "1"
+     }
+    },
+    {
+     "key": "ap2",
+     "label": "Host A's second address: prefix length",
+     "input": "#heditor [data-k=\"A\"][data-i=\"1\"][data-f=\"p\"]",
+     "default": "26",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ],
+     "also": {
+      "second": "1"
+     }
+    },
+    {
+     "key": "net",
+     "label": "First three numbers of the network, such as 192.168.10",
+     "default": "192.168.10",
+     "pattern": "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)"
+    }
+   ],
+   "width": 960
+  },
+  {
+   "name": "two-subnets-ranges",
+   "title": "Where each subnet sits, with a second address",
+   "group": "Learn, Lesson 5: One host, two subnets",
+   "mode": "learn",
+   "lesson": 5,
+   "keep": [
+    "#pcard .figctls",
+    "#aline << details"
+   ],
+   "open": [
+    "#aline << details"
+   ],
+   "params": [
+    {
+     "key": "ax",
+     "label": "Host A: last number of its address",
+     "input": "#heditor [data-k=\"A\"][data-i=\"0\"][data-f=\"x\"]",
+     "default": 40,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "ap",
+     "label": "Host A: prefix length",
+     "input": "#heditor [data-k=\"A\"][data-i=\"0\"][data-f=\"p\"]",
+     "default": "24",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "bx",
+     "label": "Host B: last number of its address",
+     "input": "#heditor [data-k=\"B\"][data-i=\"0\"][data-f=\"x\"]",
+     "default": 150,
+     "min": 0,
+     "max": 255
+    },
+    {
+     "key": "bp",
+     "label": "Host B: prefix length",
+     "input": "#heditor [data-k=\"B\"][data-i=\"0\"][data-f=\"p\"]",
+     "default": "26",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "second",
+     "label": "Host A has a second address",
+     "input": "#heditor [data-k=\"A\"][data-f=\"second\"]",
+     "default": "0",
+     "options": [
+      {
+       "value": "0",
+       "label": "no"
+      },
+      {
+       "value": "1",
+       "label": "yes"
+      }
+     ]
+    },
+    {
+     "key": "ax2",
+     "label": "Host A's second address: last number",
+     "input": "#heditor [data-k=\"A\"][data-i=\"1\"][data-f=\"x\"]",
+     "default": 104,
+     "min": 0,
+     "max": 255,
+     "also": {
+      "second": "1"
+     }
+    },
+    {
+     "key": "ap2",
+     "label": "Host A's second address: prefix length",
+     "input": "#heditor [data-k=\"A\"][data-i=\"1\"][data-f=\"p\"]",
+     "default": "26",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ],
+     "also": {
+      "second": "1"
+     }
+    },
+    {
+     "key": "net",
+     "label": "First three numbers of the network, such as 192.168.10",
+     "default": "192.168.10",
+     "pattern": "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)"
+    }
+   ]
+  },
+  {
+   "name": "commands",
+   "title": "Commands to join and leave a subnet",
+   "group": "Learn, Lesson 6: Join and leave a subnet",
+   "mode": "learn",
+   "lesson": 6,
+   "params": [
+    {
+     "key": "x",
+     "label": "Last number of the address",
+     "input": "#l6x",
+     "default": 130,
+     "min": 1,
+     "max": 254
+    },
+    {
+     "key": "prefix",
+     "label": "Prefix length",
+     "input": "#l6p",
+     "default": "25",
+     "options": [
+      {
+       "value": "24"
+      },
+      {
+       "value": "25"
+      },
+      {
+       "value": "26"
+      },
+      {
+       "value": "27"
+      },
+      {
+       "value": "28"
+      },
+      {
+       "value": "29"
+      },
+      {
+       "value": "30"
+      }
+     ]
+    },
+    {
+     "key": "net",
+     "label": "First three numbers of the network, such as 192.168.10",
+     "default": "192.168.10",
+     "pattern": "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)"
+    }
+   ]
+  },
+  {
+   "name": "calc-bits",
+   "title": "An address, its mask, network, and broadcast in binary",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#c_ip << .card"
+   ],
+   "hide": [
+    "#view-calc > .card:first-child > h2",
+    "#view-calc > .card:first-child > h2 + p"
+   ],
+   "params": [
+    {
+     "key": "ip",
+     "label": "Address with its prefix length, such as 192.168.10.130/25",
+     "default": "192.168.10.130/25",
+     "pattern": "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}/(3[0-2]|[12]?\\d)"
+    }
+   ]
+  },
+  {
+   "name": "calc-overlap",
+   "title": "Do two subnets overlap?",
+   "group": "Calculator",
+   "mode": "calc",
+   "keep": [
+    "#o_fig << details"
+   ],
+   "open": [
+    "#o_fig << details"
+   ],
+   "params": [
+    {
+     "key": "a",
+     "label": "Subnet 1, such as 192.168.10.0/24",
+     "input": "#o_a",
+     "default": "192.168.10.0/24",
+     "pattern": "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}/(3[0-2]|[12]?\\d)",
+     "example": "192.168.10.0/25"
+    },
+    {
+     "key": "b",
+     "label": "Subnet 2, such as 192.168.10.128/25",
+     "input": "#o_b",
+     "default": "192.168.10.128/25",
+     "pattern": "(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}/(3[0-2]|[12]?\\d)",
+     "example": "192.168.10.64/26"
+    }
+   ]
+  }
+ ]
+}
